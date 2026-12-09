@@ -1,4 +1,5 @@
 import type { Project } from "@/content/creative-technology/types";
+import { CODE } from "@/content/creative-technology/code";
 
 export type InjuryReportDemo = {
   /** Real delivered practice reports, one per player count, in both formats. */
@@ -44,13 +45,13 @@ export const injuryReport: Project<InjuryReportDemo> = {
     "Every output remains a layered, editable PSD",
   ],
   detail: [
-    "A report is pasted in as text, parsed into a structured model and matched against a local roster. Anything the parser cannot resolve stops the run before Photoshop opens.",
+    "A report is pasted in as text, parsed into a structured model and matched against a local roster. A row the parser cannot read, or one missing a required field, stops the run before Photoshop opens. A name it cannot match to the roster is flagged as a warning.",
     "The layout is solved from the data rather than picked from fixed templates: row height, column count, chip widths and name fitting are calculated for each format, then applied to layers bound by ID.",
-    "The finished PSD is read back by a separate checker that did not write it. Only a report that passes is staged for delivery.",
+    "The finished PSD is read back by a separate checker that did not write it. Only a report that passes is delivered.",
   ],
   pipeline: [
     { label: "Input", detail: "The report is pasted as text. Practice report, game status or gameday inactives." },
-    { label: "Parse + validate", detail: "Structured entries, matched to a local roster. Unresolved rows stop the run." },
+    { label: "Parse + validate", detail: "Structured entries, matched to a local roster. Unreadable or incomplete rows stop the run." },
     { label: "Plan", detail: "Row height, columns, chip widths and name fitting solved per format." },
     { label: "Photoshop", detail: "A sealed master is populated through layer-ID bindings. 9:16 and 16:9 together." },
     { label: "QA", detail: "An independent reader re-opens the PSD and checks it against the plan." },
@@ -60,51 +61,14 @@ export const injuryReport: Project<InjuryReportDemo> = {
     { text: "One run produces a layered PSD and a PNG in 2160 × 3840 and 3840 × 2160.", basis: "evidence" },
     { text: "Runs locally. No cloud services and no telemetry, so report data stays inside the team's workflow.", basis: "evidence" },
     { text: "Layers are bound by ID, never by name, so renaming a layer cannot break a report.", basis: "evidence" },
-    { text: "Master files are hash-sealed and verified before and after every run.", basis: "evidence" },
-    { text: "Over the certified maximum the run stops before Photoshop opens. It never clips and never shrinks past the template's scale.", basis: "evidence" },
-    { text: "Automated checks include canvas size, text overflow, slot count, leftover template text, name and chip collisions, minimum text size and logo clearance.", basis: "evidence" },
+    { text: "Master files are hash-sealed, verified before every run and again after every successful one.", basis: "evidence" },
+    { text: "In the renderer behind the reports shown, a report over the tested maximum stops before Photoshop opens. Rows never clip and never shrink past the template's scale.", basis: "evidence" },
+    { text: "Automated checks include canvas size, text overflow, leftover template text, name and chip collisions, minimum text size and logo clearance.", basis: "evidence" },
     { text: "Three report modes: practice report, game status and gameday inactives.", basis: "evidence" },
-    { text: "45 recorded production runs. Each took between 11 and 73 seconds for both formats.", basis: "evidence", tier: "internal" },
+    { text: "Recorded production runs took between 11 and 73 seconds for both formats.", basis: "evidence", tier: "internal" },
     { text: "Nine game weeks delivered: Weeks 1 to 6 and 8 to 10, with a bye in Week 7.", basis: "evidence", tier: "internal" },
   ],
-  code: [
-    {
-      key: "layout",
-      title: "populate.jsx",
-      language: "js",
-      origin: "excerpt",
-      code: `// ExtendScript. Fails closed rather than guessing.
-function refuse(m) { throw new Error('POPULATE_REFUSED: ' + m); }
-
-function setRowHeight(slot, targetH) {
-  var card = byId(slot.cardId);
-  var cb = bx(card);
-  var factor = targetH / cb.h;
-
-  // Card + tab change height only.
-  card.resize(100, factor * 100, AnchorPosition.TOPLEFT);
-  if (slot.positionTabId) {
-    byId(slot.positionTabId)
-      .resize(100, factor * 100, AnchorPosition.TOPLEFT);
-  }
-
-  // Contents scale uniformly with the row, so type and
-  // chips keep the designer's proportions.
-  var nb = bx(card);
-  var centre = nb.t + nb.h / 2;
-  var inner = [slot.nameGroupId, slot.updateGroupId];
-  for (var i = 0; i < inner.length; i++) {
-    var l = byId(inner[i]);
-    l.resize(factor * 100, factor * 100,
-      AnchorPosition.MIDDLECENTER);
-    var lb = bx(l);
-    l.translate(0, centre - (lb.t + lb.h / 2));
-  }
-  return bx(card);
-}`,
-      note: "Excerpt from the working source. Shortened; paths and private values removed.",
-    },
-  ],
+  code: [CODE.layout],
   mediaPrefix: "injury-report/",
   demo: {
     sequence: [

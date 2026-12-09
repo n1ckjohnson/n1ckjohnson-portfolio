@@ -46,11 +46,10 @@ export const rivalriesColor: Project<RivalriesDemo> = {
     basis: "evidence",
     tier: "internal",
   },
-  stack: ["Photoshop", "Scripted Photoshop automation", "Region masks", "Editable adjustment layers", "Lab color measurement"],
+  stack: ["Photoshop", "Scripted Photoshop automation", "Region masks", "Editable adjustment layers"],
   automated: [
     "Rebuilding the reference adjustment values as layers over the photograph",
     "A mask for each material, from subject selection and color keys",
-    "Measuring the result against the reference",
     "A QA sheet with full-size detail crops",
   ],
   designerControlled: [
@@ -80,31 +79,7 @@ export const rivalriesColor: Project<RivalriesDemo> = {
     { text: "The comparison shows each photograph as shot and as exported. The page does not run the correction.", basis: "evidence" },
     { text: "Each image is calibrated and checked by a designer. The workflow does not run unattended.", basis: "brief" },
   ],
-  code: [
-    {
-      key: "build",
-      title: "build-corrections.jsx",
-      language: "js",
-      origin: "illustrative",
-      code: `// The reference values, rebuilt over a locked original
-const MATERIALS = ["jersey", "pants", "teal", "gold",
-  "facemask", "script", "patch"];
-
-function correct(doc, reference) {
-  lockLayer(doc, "ORIGINAL");
-  for (const name of MATERIALS) {
-    const group = addGroup(doc, name.toUpperCase());
-    group.mask = maskFor(doc, name); // selection + color keys
-    for (const step of reference[name]) {
-      addAdjustment(group, step.type, step.values);
-    }
-  }
-  addGroup(doc, "TUNING"); // per photograph, by the designer
-  return measure(doc, reference.swatches);
-}`,
-      note: "Written for this page. The order of operations follows the working file.",
-    },
-  ],
+  code: [],
   mediaPrefix: "rivalries/",
   demo: {
     photos: [

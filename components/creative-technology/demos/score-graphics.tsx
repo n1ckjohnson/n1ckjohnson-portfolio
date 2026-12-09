@@ -26,7 +26,7 @@ export function ScoreGraphicsDemo({ project, media }: DemoProps<ScoreDemo>) {
 
   return (
     <div className="col">
-      <ScoreScene frames={frames} code={project.code.find((sample) => sample.key === "state")} />
+      <ScoreScene frames={frames} code={project.code.find((sample) => sample.key === "deliver")} />
     </div>
   );
 }

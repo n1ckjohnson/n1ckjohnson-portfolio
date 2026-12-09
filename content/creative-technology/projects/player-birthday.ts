@@ -56,49 +56,10 @@ export const playerBirthday: Project<BirthdayDemo> = {
     { text: "Outputs are 2160 × 2880, delivered as a layered PSD and a PNG.", basis: "evidence" },
     { text: "Signatures are matched exactly to the player. There is no fuzzy substitution.", basis: "evidence" },
     { text: "The designer can lock a layout for a player, and the batch respects it.", basis: "evidence" },
-    { text: "Face landmarks are used to place each portrait on the layout's eye line.", basis: "evidence", tier: "internal" },
-    { text: "The current build is a reconstruction of the original project and has not been fully re-certified.", basis: "evidence", tier: "internal" },
+    { text: "In the batch builder, face landmarks place each portrait on the layout's eye line.", basis: "evidence", tier: "internal" },
+    { text: "The automation is being restored from a recovered copy of the original project. It has not been re-certified yet, and its own test suite does not yet pass.", basis: "evidence" },
   ],
-  code: [
-    {
-      key: "batch",
-      title: "RUN_HBD_PRODUCTION.jsx",
-      language: "js",
-      origin: "excerpt",
-      code: `function buildFinalJobSpec(row, testMode) {
-  return {
-    masterPath: MASTER_PATH,
-    layout: row.layout, // BOTTOM, TOP or SIDE
-    displayName: row.player.displayName,
-    position: row.player.position,
-    number: row.player.number,
-    mainImage: row.mainImage,
-    signatureFile: row.player.signatureFullPath,
-    export01: row.paths.export01,
-    testMode: !!testMode
-  };
-}
-
-// The exact gate for ADD TO BATCH.
-function validateRow(row) {
-  var reasons = [];
-  if (row.player.identityStatus !== "IDENTITY_VERIFIED")
-    reasons.push("Identity is not IDENTITY_VERIFIED.");
-  if (!row.mainImage) reasons.push("Main 01 image not selected.");
-  if (!row.layout) reasons.push("Layout (Bottom/Top/Side) not chosen.");
-  return { ok: reasons.length === 0, reasons: reasons };
-}`,
-      note: "Excerpt from the working source. Shortened; paths and private values removed.",
-      marks: {
-        template: [[3, 4]],
-        data: [[5, 7]],
-        photo: [[8, 8]],
-        signature: [[9, 9]],
-        export: [[10, 10]],
-        batch: [[15, 22]],
-      },
-    },
-  ],
+  code: [],
   mediaPrefix: "birthday/",
   demo: {
     layouts: [

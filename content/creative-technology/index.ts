@@ -34,5 +34,5 @@ export const index = {
   title: "Creative technology",
   role: "Production systems, Jacksonville Jaguars",
   description:
-    "Creative production systems built with automation, software and structured data for the Jacksonville Jaguars, each explained through a working demonstration and the code behind it.",
+    "Creative production systems built with automation, software and structured data for the Jacksonville Jaguars, each explained through a working demonstration and, where it shows something real, the code behind it.",
 };

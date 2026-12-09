@@ -92,7 +92,7 @@ export const postgameEmail: Project<EmailDemo> = {
   detail: [
     "The email is built as modules. Each photograph has a named slot with a frame and an embedded Smart Object, so an image can be swapped without touching the layout around it.",
     "Themed games re-skin the same six modules: Rivalries, TNF and Throwback editions change the header, colors and marks, never the structure.",
-    "Export uses the slice table saved in the master. The script refuses a document with unsaved changes and keeps QA renders out of the production folder.",
+    "Each week's export script uses the slice table saved in the master, refuses a document with unsaved changes and keeps QA renders out of the production folder.",
   ],
   pipeline: [
     { label: "Result", detail: "A Jaguars win starts the build." },
@@ -104,48 +104,13 @@ export const postgameEmail: Project<EmailDemo> = {
   ],
   facts: [
     { text: "Six semantic photo slots: Hero, three Moments, Highlights and Gallery.", basis: "evidence" },
-    { text: "The outcome state is derived from venue and result. It is never typed by hand.", basis: "evidence" },
-    { text: "The next home game is a designer input, checked to fall after the game date.", basis: "evidence" },
+    { text: "The 2026 emails were built and exported by scripts written for each week.", basis: "evidence" },
+    { text: "A modular pipeline, tested but not yet used for a live week, derives the outcome from venue and result and checks that the next home game falls after the game date.", basis: "evidence" },
     { text: "The current master exports nine slices, 4,983 pixels tall at 2,400 wide.", basis: "evidence" },
-    { text: "Automated checks: 197 logic tests and 319 PSD checks on structure, typography and safe zones. Slice count and size are not yet asserted.", basis: "evidence", tier: "internal" },
+    { text: "The modular pipeline's 230 logic checks pass (8 December 2026). Its PSD structure checks were not re-run, and slice count and size are not yet asserted.", basis: "evidence", tier: "internal" },
     { text: "The documented rule that drops Moments for away wins was not applied to the 2026 away-win emails; they shipped with the full layout.", basis: "evidence", tier: "internal" },
   ],
-  code: [
-    {
-      key: "plan",
-      title: "40_place_photos.jsx",
-      language: "js",
-      origin: "excerpt",
-      code: `// Each photo: an embedded Smart Object, cover-fitted, clipped to its frame.
-for (var i = 0; i < P.slots.length; i++) {
-  var spec = P.slots[i];
-  var frame = boundsOf(mustFind(doc, spec.frame_layer));
-
-  // A rerun replaces rather than stacks.
-  var old = findAllByName(doc, spec.photo_layer, []);
-  for (var k = 0; k < old.length; k++) old[k].remove();
-
-  selectLayerByName(spec.frame_layer, false);
-  var photo = placeEmbedded(spec.path);
-  photo.name = spec.photo_layer;
-  coverFit(photo, frame);
-  photo.grouped = true; // clip to the frame beneath
-}
-
-function coverFit(layer, frame) {
-  var fw = frame[2] - frame[0], fh = frame[3] - frame[1];
-  var b = boundsOf(layer);
-  var scale = Math.max(fw / (b[2] - b[0]), fh / (b[3] - b[1])) * 100;
-  layer.resize(scale, scale, AnchorPosition.MIDDLECENTER);
-}`,
-      note: "Excerpt from the working source. Shortened; paths and private values removed.",
-      marks: {
-        assemble: [[2, 15]],
-        w9: [[10, 14]],
-        w3: [[17, 22]],
-      },
-    },
-  ],
+  code: [],
   mediaPrefix: "email/",
   demo: {
     width: 2400,

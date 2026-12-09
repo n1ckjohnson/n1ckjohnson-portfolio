@@ -53,7 +53,7 @@ export const gameWeek: Project<GameWeekDemo> = {
     "Week label, date and kickoff, in US and UK formats",
     "Stadium lockup for home games, presenting partner by site",
     "Exports at every size a template requires",
-    "Checks for leftover copy from a previous week",
+    "A scan for leftover copy from a previous week",
   ],
   designerControlled: [
     "The masters. Builds only ever open copies",
@@ -69,12 +69,12 @@ export const gameWeek: Project<GameWeekDemo> = {
     { label: "Master", detail: "A read-only template for each asset type." },
     { label: "Game data", detail: "Opponent, site, week, date, kickoff, venue, partner." },
     { label: "Build", detail: "A copy of the master is populated inside that week's folder." },
-    { label: "Validate", detail: "Site state, date formats, stale copy and master integrity are checked." },
+    { label: "Validate", detail: "Site state, date formats and leftover copy are checked." },
     { label: "Export", detail: "Every required size, plus a manual queue for designer-led pieces." },
   ],
   facts: [
     { text: "Home games put the opponent first with VS. Away games put the Jaguars first with AT.", basis: "evidence" },
-    { text: "Masters are read-only and compared before and after each build.", basis: "evidence" },
+    { text: "Masters are read-only. Builds work on copies inside each week's folder.", basis: "evidence" },
     { text: "UK versions use UK date and time formats and carry no presenting partner.", basis: "evidence" },
     { text: "Player art and some partner placement are intentionally left to the designer.", basis: "evidence" },
     { text: "The comparison overlay is calculated from the exports themselves. It is not drawn by hand.", basis: "evidence" },
@@ -94,48 +94,7 @@ export const gameWeek: Project<GameWeekDemo> = {
       tier: "internal",
     },
   ],
-  code: [
-    {
-      key: "version",
-      title: "v1-engine.js",
-      language: "js",
-      origin: "excerpt",
-      code: `// Which game-record fields a template needs for this game.
-function resolveDataRequirements(template, game) {
-  var MODULE_FIELD = {
-    WEEK: "week",
-    DATE: "dateDisplayUS",
-    TIME: "kickoffLocal",
-    LOCATION: "stadium",
-    BROADCAST: "broadcast"
-  };
-  var required = [], missing = [];
-  var mods = template.modules || [];
-
-  for (var i = 0; i < mods.length; i++) {
-    var m = mods[i];
-    // Marks, VS. / AT and the partner resolve separately.
-    if (m === "MATCHUP" || m === "SPONSOR" || m === "SITE_VS_AT") continue;
-    var field = MODULE_FIELD[m];
-    if (!field) continue;
-    required.push({ module: m, field: field });
-    if (fieldAbsenceKind(game, field) === "BLOCKING") {
-      missing.push({ module: m, field: field });
-    }
-  }
-  return { required: required, missing: missing };
-}`,
-      note: "Excerpt from the working source. Shortened; paths and private values removed.",
-      marks: {
-        w01: [[3, 9]],
-        w02: [[13, 19]],
-        w04: [[4, 6], [17, 19]],
-        w05: [[15, 16]],
-        w06: [[20, 22]],
-        w09: [[10, 11]],
-      },
-    },
-  ],
+  code: [],
   mediaPrefix: "game-week/",
   demo: {
     /** Four played games, each showing something different: home, away, London, and the TNF master. */

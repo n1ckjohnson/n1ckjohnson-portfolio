@@ -12,8 +12,9 @@
  *   server, before anything reaches the browser.
  * - Media is referenced by asset id and resolved through the approval-aware
  *   manifest (content/creative-technology/media.json).
- * - Code is either an excerpt of the working source or written for the page
- *   to show documented logic, and it always says which.
+ * - Code is only ever a verbatim excerpt of the working source, generated
+ *   into ./code.ts and checked against that source. A project with no
+ *   meaningful excerpt shows no code.
  */
 
 export type Status = "production" | "production-tested" | "built" | "architecture" | "in-development";
@@ -51,11 +52,16 @@ export type CodeSample = {
   title: string;
   language: CodeLanguage;
   /**
-   * "excerpt": taken from the working source. Names may be shortened and
-   * private values replaced, never the logic.
-   * "illustrative": written for the page to show documented behaviour.
+   * "excerpt": contiguous lines of the working source, copied by
+   * scripts/creative-technology/code-panels.mjs. Only common leading
+   * indentation may be removed; nothing inside a line changes.
+   * "illustrative": written for the page. Not currently used.
    */
   origin: "excerpt" | "illustrative";
+  /** The language and runtime the code actually runs in. */
+  runtime?: string;
+  /** Where an excerpt comes from: file name, line range, revision and source hash. */
+  source?: { file: string; lines: string; revision?: string; sha256: string; dedent: number };
   code: string;
   /** One short line under the code, only where it helps. */
   note?: string;

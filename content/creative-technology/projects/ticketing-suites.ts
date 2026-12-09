@@ -1,4 +1,5 @@
 import type { Project } from "@/content/creative-technology/types";
+import { CODE } from "@/content/creative-technology/code";
 
 /** Everything a ticketing creative can carry. A placement keeps some of these and drops the rest. */
 export const SUITE_ELEMENTS = [
@@ -66,7 +67,7 @@ export const ticketingSuites: Project<TicketingDemo> = {
   title: "Creative suite versioning",
   year: "2026",
   summary:
-    "Production workflows for single-game ticketing suites across many placements and aspect ratios. One creative becomes a coordinated package: game information, player imagery, typography and layout are adapted for each format, not scaled.",
+    "Production workflows for single-game ticketing suites across many placements and aspect ratios. One creative becomes a coordinated package: game information, player imagery, typography and layout are adapted for each format rather than simply resized.",
   line: "The system that versions one creative into a full campaign suite, composing every placement for its format, in English and Spanish.",
   status: "production-tested",
   statusNote: {
@@ -79,7 +80,7 @@ export const ticketingSuites: Project<TicketingDemo> = {
     "Building each placement from a per-target plan",
     "English and Spanish versions",
     "Rendering and export, including file-size limits",
-    "Structural and content checks on every target",
+    "Checks in Photoshop before each file is saved: stray layers, visibility and geometry",
     "QA boards for designer review",
   ],
   designerControlled: [
@@ -90,7 +91,7 @@ export const ticketingSuites: Project<TicketingDemo> = {
   detail: [
     "A suite starts from the designer's original creative, supplied as two compositions: 16:9 and 9:16. A plan is written for every target in the package, and scripted Photoshop builds each artboard from its plan.",
     "Formats are composed, not resized. Landscape formats set the player beside the information and portrait formats stack them. Small tiles drop the player and the venue. The smallest strip keeps only the matchup.",
-    "The player is repositioned between formats rather than rescaled, and every output stays a layered file a designer can open and finish.",
+    "The player's position and scale are adapted to each format, and every output stays a layered file a designer can open and finish.",
   ],
   pipeline: [
     { label: "Original creative", detail: "Designer-supplied 16:9 and 9:16 compositions in one file." },
@@ -103,9 +104,9 @@ export const ticketingSuites: Project<TicketingDemo> = {
   facts: [
     { text: "The counts on this page are read from the final shipping package, not estimated.", basis: "evidence" },
     { text: "The suite shown is Week 8, Colts at Jaguars, played on 1 November 2026.", basis: "evidence" },
-    { text: "Source files are hashed before and after each run to prove nothing upstream was altered.", basis: "evidence" },
-    { text: "The player cutout is placed at the same pixel size in both source compositions. Formats move it. They do not rescale it.", basis: "evidence" },
-    { text: "League placements are exported as JPGs under a 50 KB limit.", basis: "evidence" },
+    { text: "Source files were hashed before and after the build to show nothing upstream was altered.", basis: "evidence" },
+    { text: "The player cutout is placed at the same pixel size in both source compositions. Each format then adapts its position and scale.", basis: "evidence" },
+    { text: "League placements were delivered as JPGs under 50 KB.", basis: "evidence" },
     { text: "Spanish versions translate the headline, the week and day, and the ticket link.", basis: "evidence" },
     { text: "AI-assisted here means the scripts were written and run with an AI coding assistant. No imagery is generated.", basis: "evidence" },
     {
@@ -114,33 +115,7 @@ export const ticketingSuites: Project<TicketingDemo> = {
       tier: "internal",
     },
   ],
-  code: [
-    {
-      key: "roles",
-      title: "semantic/roles.js",
-      language: "js",
-      origin: "excerpt",
-      code: `INFO_BLOCK: { allowedOperations: ['MOVE', 'SCALE', 'SHOW', 'HIDE', 'PRESERVE'],
-  movesWithParent: false, required: true,
-  note: 'Rigid unit. Move the block, never its parts.' },
-MATCHUP_MARKS: { allowedOperations: ['PRESERVE', 'SHOW', 'HIDE'], required: true },
-DATE_TIME: { allowedOperations: ['PRESERVE', 'SHOW', 'HIDE'], required: true },
-VENUE_LOCKUP: { allowedOperations: ['PRESERVE', 'SHOW', 'HIDE'], required: false },
-
-// Presence is an editorial decision, never a property of the dimensions:
-// 1080x1920 occurs as both PORTRAIT_SOCIAL and PORTRAIT_TICKETING.
-export const EXPLICIT_INCLUSION_ROLES = Object.freeze([
-  'PLAYER_IMAGERY', 'CTA_TICKETING', 'HEADLINE_EDGE_LOCKUP', 'BRAND_MARK',
-]);
-
-export const INCLUSION_DECISIONS = Object.freeze([
-  'SHOW',   // visible in this target
-  'HIDE',   // in the source, deliberately switched off here
-  'ABSENT', // not in the source composition at all
-]);`,
-      note: "Excerpt from the working source. Shortened; paths and private values removed.",
-    },
-  ],
+  code: [CODE.localize],
   mediaPrefix: "ticketing/",
   demo: {
     suite: { week: "Week 8", matchup: "Colts at Jaguars", played: "1 November 2026" },

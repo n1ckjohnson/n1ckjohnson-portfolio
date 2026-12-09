@@ -1,5 +1,6 @@
 import type { Project } from "@/content/creative-technology/types";
 import games from "@/content/creative-technology/data/splash-games.json";
+import { CODE } from "@/content/creative-technology/code";
 
 export type SplashGame = {
   key: string;
@@ -83,7 +84,7 @@ export const splashScreens: Project<SplashDemo> = {
     "Special editions and their art direction",
   ],
   detail: [
-    "The animation was designed once. Its motion settings are locked, and every build checks that lock before it renders, so week 16 moves exactly like week 1.",
+    "The animation was designed once. Its motion settings are locked by hash, and the step that builds the motion refuses a changed file, so week 16 moves exactly like week 1.",
     "Game data supplies only what differs between matchups: the two team marks, whether the game is home or away, the week and the presenting partner. Date and kickoff are not part of the splash.",
     "Each version is rendered locally and validated frame by frame before the delivery folder is assembled. The screens on this page are running the delivered Lottie files, not a video of them.",
   ],
@@ -97,63 +98,14 @@ export const splashScreens: Project<SplashDemo> = {
   ],
   facts: [
     { text: "Every delivery is one Lottie at 1242 × 2688, 30 frames per second, 96 frames, with static phone and tablet backgrounds.", basis: "evidence" },
-    { text: "Validation checks frame count, canvas size, safe-area violations, empty frames and that the animation holds still from frame 56.", basis: "evidence" },
-    { text: "The motion configuration is locked by hash. A build that does not match the lock does not run.", basis: "evidence" },
+    { text: "Validation checks the rendered frames: frame count, canvas size, the protected band at the bottom, and that the animation holds still from frame 56.", basis: "evidence" },
+    { text: "The approved motion is locked by hash. The step that builds the motion configuration refuses to run if the locked file has changed.", basis: "evidence" },
     { text: "The splash carries the matchup, week and presenting partner. It does not show date, time or location.", basis: "evidence" },
     { text: "The page plays the delivered Lottie files byte for byte.", basis: "evidence" },
     { text: "Only games that have been played are shown here.", basis: "evidence" },
     { text: "17 final delivery folders exist for 2026: preseason, regular season, Rivalries, London and two night editions.", basis: "evidence", tier: "internal" },
   ],
-  code: [
-    {
-      key: "game",
-      title: "SEASON_2026_SPLASH_MANIFEST.json",
-      language: "json",
-      origin: "excerpt",
-      code: `{
-  "gameId": "PW2",
-  "side": "HOME",
-  "opponent": "Carolina Panthers",
-  "relation": "VS",
-  "visitingLeft": "Carolina Panthers",
-  "homeRight": "Jacksonville Jaguars",
-  "visitorAbbreviation": "CAR",
-  "homeAbbreviation": "JAX",
-  "sponsorMode": "HOME",
-  "homeSponsorGroup": "PW2_SPONSOR_GROUP"
-}`,
-      note: "One game record from the season manifest, as written.",
-    },
-    {
-      key: "validate",
-      title: "validate_season_2026_batch.py",
-      language: "py",
-      origin: "excerpt",
-      code: `SAFE_Y0, SAFE_Y1 = 2588, 2688
-HOLD_FROM = 56
-
-for f in frames:
-    a = np.array(Image.open(f))
-    alpha = a[..., 3]
-    if alpha.max() > 0:
-        r["nonempty_frames"] += 1
-    band = alpha[SAFE_Y0:SAFE_Y1, :]
-    if band.max() != 0:
-        r["safe_area_violations"].append((n, int(band.max())))
-    if n >= HOLD_FROM:
-        if hold_first is None:
-            hold_first = a
-        elif not np.array_equal(a, hold_first):
-            hold_identical = False
-
-r["result"] = "PASS" if (r["frame_count"] == 96
-    and r["single_canvas_size"]
-    and r["safe_area_max_alpha"] == 0
-    and hold_identical
-    and r["nonempty_frames"] >= 90) else "FAIL"`,
-      note: "Run on the rendered pixels of the exact file delivered. Excerpt from the working source. Shortened; paths and private values removed.",
-    },
-  ],
+  code: [CODE.validate],
   mediaPrefix: "splash/",
   demo: {
     games: splashGames,

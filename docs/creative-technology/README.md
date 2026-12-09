@@ -1,6 +1,6 @@
 # Creative Technology
 
-Eight projects, each a section of one continuous page at `/creative-technology`, addressed as `/creative-technology#<slug>`. A table of contents sits in the left margin on wide screens. Every section has the same quiet frame and one demonstration that is its own, built from that project's real output, with the code behind it.
+Eight projects, each a section of one continuous page at `/creative-technology`, addressed as `/creative-technology#<slug>`. A table of contents sits in the left margin on wide screens. Every section has the same quiet frame and one demonstration that is its own, built from that project's real output, and, where it shows something real, the code behind it.
 
 For the site as a whole (design rules, layout classes, routes) see [docs/site/README.md](../site/README.md).
 
@@ -64,7 +64,7 @@ Each project has a stable `id` (which also names its demonstration), a `slug` (i
 - `status` says exactly how far a system has got. It is never rounded up. The carousel is "Architecture designed" and says what is still planned.
 - No time savings, output counts or accuracy figures are stated unless they were counted from files on disk. The ticketing counts (53 deliverables, 25 sizes) are read from the Week 8 shipping package.
 - Demonstrations show results. None of them claims to be operating Photoshop. Where something is a model and not output, the caption says "Illustrative".
-- Code is labelled "Source excerpt" or "Illustrative". Seven projects show sanitized excerpts of their working source (shortened, paths and private values removed). Rivalries color is illustrative: no automation source for it exists on disk.
+- Code is only ever a verbatim excerpt of the working source, and only where it shows a real engineering decision. Four projects have one: Splash screens (`validate_w08.py`), Creative suite versioning (`localize-lib.jsx`), Injury report (`populate.jsx`) and Score graphics (`delivery.js`). The others show no code. Nothing is typed by hand: see "Code panels" below.
 - Only games that have been played are shown. Splash screens and Game Week headers are listed by an explicit allowlist in their content files; add a week once its game is over.
 
 ## Audiences and media
@@ -104,6 +104,16 @@ Two exceptions read PSDs, both with `psd-tools` (`pip install psd-tools`):
 - `extract-color-masks.py` reads the layer-mask channels of named adjustment groups in the Rivalries working PSD and writes small alpha masks.
 - `correct-gch-separator.mjs` writes corrected copies of the Week 1 and Week 2 Game Center headers, whose date | kickoff separator was exported at twice the template weight. It replaces that bar with the Week 5 header's background and bar (same template, same rows), changes nothing else, and the source map points the builder at the copies. Run it before the builder.
 - `extract-psd-layers.py` renders the layer groups of one birthday PSD (Trevor Lawrence, Side layout) on transparent canvases, and finds every row in three delivered Injury Reports: it writes each report with its rows lifted out, and the row boxes to `content/creative-technology/data/injury-rows.json`. Its private paths are in `media-internal/psd_sources.local.json`. Outputs go to `media-internal/derived/`, and the source map points the builder at them.
+
+### Code panels
+
+Every code panel is generated into `content/creative-technology/code.ts` by `scripts/creative-technology/code-panels.mjs`, which copies one contiguous range of lines from a real file at a recorded revision and refuses to run if that file no longer has the SHA-256 recorded in its spec. The only change it makes is to remove the range's common leading indentation, which the panel's note says. Where the production projects live on this Mac is private, in `media-internal/code-sources.local.json` (git-ignored); each run also writes a private record to `media-internal/code-panels-verification.json`.
+
+```bash
+node scripts/creative-technology/code-panels.mjs --check
+```
+
+That needs the production projects on this machine. Without them, `npm run test:ct` still checks that exactly these four panels are published, that each matches its recorded hash, that the ExtendScript ones use only syntax ExtendScript runs, and that no local path or credential appears in any of them.
 
 ### Checking a public build is clean
 

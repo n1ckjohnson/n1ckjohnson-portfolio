@@ -1,4 +1,5 @@
 import type { Project } from "@/content/creative-technology/types";
+import { CODE } from "@/content/creative-technology/code";
 
 export type ScoreState = {
   key: string;
@@ -47,11 +48,11 @@ export const scoreGraphics: Project<ScoreDemo> = {
   title: "Score graphics",
   year: "2026",
   summary:
-    "Automation for quarter and final score graphics in 3:4 and 9:16. A local control surface sets the period, the score and partner visibility, crops the photo for both formats and delivers verified outputs during the game.",
+    "Automation for quarter and final score graphics in 3:4 and 9:16. A local control surface sets the period, the score and partner visibility, crops the photo for both formats and delivers verified outputs.",
   line: "The automation that sets the period, the score and the photo crop for quarter and final score graphics during the game.",
   status: "production-tested",
   statusNote: {
-    text: "Run live on a 2026 preseason game day, after a full rehearsal.",
+    text: "Rehearsed end to end, then run on the 2026 Preseason Week 1 game day into a test folder. The graphics shown are not among its logged renders.",
     basis: "evidence",
     tier: "internal",
   },
@@ -70,8 +71,8 @@ export const scoreGraphics: Project<ScoreDemo> = {
   ],
   detail: [
     "Score graphics are made against the clock. The system removes the mechanical steps and leaves the judgement: the operator picks the photo, confirms the score, approves the preview, and the files are delivered.",
-    "It fails closed. An invalid score, an unsupported period or a template that does not match its recorded state stops the run before anything is rendered.",
-    "The template covers first quarter, halftime, third quarter, final and a JAGS WIN treatment. The graphics shown are real delivered files from two 2026 games.",
+    "An invalid score, an unsupported period or a template that does not match its recorded state stops the run before anything is rendered.",
+    "The automation sets four states: Q1, Q2 for halftime, Q3 and FINAL. The designs shown also carry HALF lettering and a JAGS WIN treatment, which are not states the automation sets. The graphics shown are real delivered files from two 2026 games.",
   ],
   pipeline: [
     { label: "Preflight", detail: "Template integrity, Photoshop and outputs are checked before kickoff." },
@@ -86,45 +87,10 @@ export const scoreGraphics: Project<ScoreDemo> = {
     { text: "Layers are targeted by ID from a template contract, never by name.", basis: "evidence" },
     { text: "Invalid scores and unsupported periods are refused before rendering.", basis: "evidence" },
     { text: "Rendered files are checked for pixel dimensions and the template is verified unchanged.", basis: "evidence" },
-    { text: "Test record before the first live run: 170 of 170 backend checks, 98 of 98 interface checks, and a 23-point game-day preflight.", basis: "evidence", tier: "internal" },
-    { text: "The automated control surface covers first quarter, halftime, third quarter and final. The JAGS WIN treatment is a template state.", basis: "evidence", tier: "internal" },
+    { text: "Test record from 15 August 2026: 112 core logic checks, 58 live Photoshop checks and a 23-point game-day preflight, all passing.", basis: "evidence", tier: "internal" },
+    { text: "The automated control surface covers Q1, Q2 (halftime), Q3 and FINAL. JAGS WIN is not one of its states.", basis: "evidence", tier: "internal" },
   ],
-  code: [
-    {
-      key: "state",
-      title: "quarterRules.js",
-      language: "js",
-      origin: "excerpt",
-      code: `const PERIOD_ORDER = ["Q1", "Q2", "Q3", "FINAL"];
-
-const STATES = {
-  Q1: { text: "Q1", dots: ["on", "off", "off", "off"] },
-  Q2: { text: "Q2", dots: ["on", "on", "off", "off"] },
-  Q3: { text: "Q3", dots: ["on", "on", "on", "off"] },
-  FINAL: { text: "FINAL", dots: ["on", "on", "on", "on"] },
-};
-
-// Recognised, but no render rule supplied: fail closed.
-const KNOWN_UNSUPPORTED = ["Q4", "HALFTIME", "OT", "OVERTIME"];
-
-function resolvePeriodState(token) {
-  const upper = token.toUpperCase();
-  if (STATES[upper]) return { token: upper, ...STATES[upper] };
-  if (KNOWN_UNSUPPORTED.indexOf(upper) !== -1) {
-    throw new Error(\`PERIOD_NOT_YET_SUPPORTED: "\${upper}". Refusing to guess.\`);
-  }
-  throw new Error(\`PERIOD_UNKNOWN: "\${token}"\`);
-}`,
-      note: "Excerpt from the working source. Shortened; paths and private values removed.",
-      marks: {
-        q1: [[4, 4], [14, 15]],
-        half: [[5, 5], [14, 15]],
-        q3: [[6, 6], [14, 15]],
-        win: [[7, 7], [14, 15]],
-        guard: [[10, 11], [16, 18]],
-      },
-    },
-  ],
+  code: [CODE.deliver],
   mediaPrefix: "score/",
   demo: {
     states: [
