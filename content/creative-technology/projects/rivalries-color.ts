@@ -46,11 +46,9 @@ export const rivalriesColor: Project<RivalriesDemo> = {
     basis: "evidence",
     tier: "internal",
   },
-  stack: ["Photoshop", "Scripted Photoshop automation", "Region masks", "Editable adjustment layers"],
+  stack: ["Photoshop", "Photoshop scripting", "Region masks", "Editable adjustment layers"],
   automated: [
-    "Rebuilding the reference adjustment values as layers over the photograph",
-    "A mask for each material, from subject selection and color keys",
-    "A QA sheet with full-size detail crops",
+    "Rebuilding the shared reference values as adjustment layers over each photograph",
   ],
   designerControlled: [
     "The reference look",
@@ -65,7 +63,7 @@ export const rivalriesColor: Project<RivalriesDemo> = {
   ],
   pipeline: [
     { label: "Reference", detail: "A reference photograph with a swatch for each material." },
-    { label: "Masks", detail: "One mask per material, from subject selection, color keys and per-image regions." },
+    { label: "Masks", detail: "One mask per material, kept with its adjustment group." },
     { label: "Build", detail: "The reference values are rebuilt as adjustment layers over the locked original." },
     { label: "Tune", detail: "A small tuning layer brings this photograph's jersey and teal to the reference." },
     { label: "Check", detail: "Original, corrected and reference side by side, with full-size detail crops." },
@@ -78,6 +76,7 @@ export const rivalriesColor: Project<RivalriesDemo> = {
     { text: "The region outlines on this page are the working file's own layer masks, exported small. They were not drawn for the page.", basis: "evidence" },
     { text: "The comparison shows each photograph as shot and as exported. The page does not run the correction.", basis: "evidence" },
     { text: "Each image is calibrated and checked by a designer. The workflow does not run unattended.", basis: "brief" },
+    { text: "Parts of the build were scripted. Those scripts are not available to show, so this page shows the Photoshop work they produced rather than the code.", basis: "brief" },
   ],
   code: [],
   mediaPrefix: "rivalries/",

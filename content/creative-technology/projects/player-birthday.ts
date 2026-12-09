@@ -57,7 +57,7 @@ export const playerBirthday: Project<BirthdayDemo> = {
     { text: "Signatures are matched exactly to the player. There is no fuzzy substitution.", basis: "evidence" },
     { text: "The designer can lock a layout for a player, and the batch respects it.", basis: "evidence" },
     { text: "In the batch builder, face landmarks place each portrait on the layout's eye line.", basis: "evidence", tier: "internal" },
-    { text: "The automation is being restored from a recovered copy of the original project. It has not been re-certified yet, and its own test suite does not yet pass.", basis: "evidence" },
+    { text: "The graphics shown are finished 2026 graphics. The automation is being restored from a recovered copy of the original project; that copy has not been re-certified, and its own test suite does not yet pass.", basis: "evidence" },
   ],
   code: [],
   mediaPrefix: "birthday/",
