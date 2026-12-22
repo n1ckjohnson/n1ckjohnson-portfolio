@@ -6,7 +6,8 @@
 .frame {
   position: absolute;
   border-radius: 0.6cqw;
-  background: #fff;
+  /* The empty master is a panel of the page, so it follows the theme; the built email covers it. */
+  background: var(--popover);
   box-shadow:
     0 0.2cqw 0.6cqw rgba(16, 24, 32, 0.08),
     0 1.6cqw 4cqw -1cqw rgba(16, 24, 32, 0.2);
@@ -51,9 +52,9 @@
   align-items: center;
   justify-content: center;
   margin-block: 0.4cqw;
-  border: max(1px, 0.2cqw) dashed rgba(18, 18, 18, 0.25);
+  border: max(1px, 0.2cqw) dashed rgb(var(--tint) / calc(0.25 * var(--tint-k)));
   border-radius: 0.5cqw;
-  color: #6b6b6b;
+  color: var(--ink-2);
   font-size: max(9px, 1.4cqw);
 }
 
@@ -63,14 +64,14 @@
   width: 44cqw;
   padding: 1.6cqw 1.8cqw;
   border-radius: 0.9cqw;
-  background: #fff;
+  background: var(--popover);
   font-size: max(9px, 1.6cqw);
   line-height: 1.5;
 }
 
 .head {
   margin-bottom: 0.6cqw;
-  color: #6b6b6b;
+  color: var(--ink-2);
   font-family: var(--mono);
   font-size: max(8px, 1.4cqw);
 }
@@ -83,12 +84,12 @@
   margin-inline: -0.8cqw;
   padding: 0.35cqw 0.8cqw;
   border-radius: 0.5cqw;
-  background: rgba(18, 18, 18, calc(var(--hl) * 0.06));
-  color: color-mix(in srgb, #121212 calc(45% + var(--on) * 55%), #ffffff);
+  background: rgb(var(--tint) / calc(var(--hl) * 0.06 * var(--tint-k)));
+  color: color-mix(in srgb, var(--ink) calc(45% + var(--on) * 55%), var(--popover));
 }
 
 .label > span:last-child {
-  color: #6b6b6b;
+  color: var(--ink-2);
   font-size: 0.85em;
   opacity: calc(0.5 + var(--on) * 0.5);
 }

@@ -53,8 +53,14 @@ export const metadata: Metadata = {
   },
 };
 
+// Both themes are declared up front so the browser paints the right one first;
+// the colours match --bg in app/globals.css.
 export const viewport: Viewport = {
-  themeColor: "#ffffff",
+  colorScheme: "light dark",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#121212" },
+  ],
 };
 
 const jsonLd = {

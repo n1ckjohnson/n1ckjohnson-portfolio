@@ -6,8 +6,9 @@
  * One editorial system for the whole site.
  *
  * A narrow reading column and one type size for almost everything. Media
- * sits on a stage that is exactly as wide as the text. The page stays white;
- * real work supplies the colour. See docs/site/README.md.
+ * sits on a stage that is exactly as wide as the text. The page stays neutral
+ * (white, or near-black when the system is dark); real work supplies the
+ * colour. See docs/site/README.md.
  */
 
 /* ── Tokens ─────────────────────────────────────────────────────────── */
@@ -30,6 +31,25 @@
   --selection: #e5e5e5;
 
   /*
+   * Soft fills, hairlines and shadows are mixed from these, so each theme
+   * changes them in one place. --tint is the ink the fills are washed from;
+   * --tint-k scales every wash, since a 6% wash reads weaker on black.
+   */
+  --tint: 18 18 18;
+  --tint-k: 1;
+  --shadow: 18 18 18;
+  --shadow-k: 1;
+  /* A raised option on a track, and a floating label such as a link preview. */
+  --raised: #ffffff;
+  --popover: #ffffff;
+
+  /* Code samples: two hues and a weight. */
+  --code-ink: #2e2e2e;
+  --code-string: #0a6470;
+  --code-number: #8f5510;
+  --code-punctuation: #707070;
+
+  /*
    * One alignment system. Text and media share the same left and right
    * edges: a stage is exactly as wide as the reading column, on every screen.
    */
@@ -50,6 +70,42 @@
   --dur-quick: 200ms;
   --dur-base: 360ms;
   --dur-slow: 640ms;
+}
+
+/*
+ * Dark follows the operating system and nothing else: no toggle, no script.
+ * The browser picks this before first paint and switches live when the
+ * system does. The page and its text swap the same two neutrals; real work
+ * keeps its own colours.
+ */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+
+    --bg: #121212;
+    --surface: #1c1c1c;
+    --ink: #f2f2f2;
+    /* 5.9:1 on #121212. */
+    --ink-2: #8f8f8f;
+    --ink-3: #5c5c5c;
+    --line: rgba(242, 242, 242, 0.1);
+    --line-strong: rgba(242, 242, 242, 0.24);
+    /* Jaguars teal, lifted so a focus ring still reads on black. */
+    --accent: #3fa9b8;
+    --selection: #3a3a3a;
+
+    --tint: 242 242 242;
+    --tint-k: 1.5;
+    --shadow: 0 0 0;
+    --shadow-k: 2.5;
+    --raised: #3a3a3a;
+    --popover: #242424;
+
+    --code-ink: #d6d6d6;
+    --code-string: #62c3d0;
+    --code-number: #e0a35a;
+    --code-punctuation: #8a8a8a;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -333,7 +389,7 @@
     display: block;
     overflow: hidden;
     border-radius: var(--radius-s);
-    background: rgba(18, 18, 18, 0.04);
+    background: rgb(var(--tint) / calc(0.04 * var(--tint-k)));
   }
 
   .shot > img {
@@ -349,7 +405,7 @@
     display: block;
     overflow: hidden;
     border-radius: var(--radius-s);
-    background: rgba(18, 18, 18, 0.04);
+    background: rgb(var(--tint) / calc(0.04 * var(--tint-k)));
   }
 
   .swap > img {
@@ -370,7 +426,7 @@
     overflow: visible;
     border-radius: 0;
     background: none;
-    filter: drop-shadow(0 1px 1px rgba(18, 18, 18, 0.06)) drop-shadow(0 12px 18px rgba(18, 18, 18, 0.12));
+    filter: drop-shadow(0 1px 1px rgb(var(--shadow) / calc(0.06 * var(--shadow-k)))) drop-shadow(0 12px 18px rgb(var(--shadow) / calc(0.12 * var(--shadow-k))));
   }
 
   @keyframes swap-in {
@@ -447,9 +503,9 @@
   /* Soft lift for creative that sits on the stage. */
   .lift {
     box-shadow:
-      0 0 0 0.5px rgba(18, 18, 18, 0.08),
-      0 1px 2px rgba(18, 18, 18, 0.05),
-      0 10px 28px -12px rgba(18, 18, 18, 0.22);
+      0 0 0 0.5px rgb(var(--tint) / calc(0.08 * var(--tint-k))),
+      0 1px 2px rgb(var(--shadow) / calc(0.05 * var(--shadow-k))),
+      0 10px 28px -12px rgb(var(--shadow) / calc(0.22 * var(--shadow-k)));
   }
 
   /* ── Controls ─────────────────────────────────────────────────────── */
@@ -473,7 +529,7 @@
     padding: 2px;
     /* A pill while it fits on one row, a soft rectangle when it wraps to two. */
     border-radius: 1.125rem;
-    background: rgba(18, 18, 18, 0.06);
+    background: rgb(var(--tint) / calc(0.06 * var(--tint-k)));
   }
 
   .seg__item {
@@ -520,12 +576,12 @@
 
   .seg__item[aria-checked="true"],
   .seg__item[aria-pressed="true"] {
-    background: #fff;
+    background: var(--raised);
     color: var(--ink);
     font-weight: 540;
     box-shadow:
-      0 0 0 0.5px rgba(18, 18, 18, 0.06),
-      0 1px 2px rgba(18, 18, 18, 0.1);
+      0 0 0 0.5px rgb(var(--tint) / calc(0.06 * var(--tint-k))),
+      0 1px 2px rgb(var(--shadow) / calc(0.1 * var(--shadow-k)));
   }
 
   .seg__item:disabled {
@@ -546,7 +602,7 @@
     min-height: 2.25rem;
     padding-inline: 0.875rem;
     border-radius: 999px;
-    background: rgba(18, 18, 18, 0.06);
+    background: rgb(var(--tint) / calc(0.06 * var(--tint-k)));
     color: var(--ink);
     font-size: 0.8125rem;
     line-height: 1.25rem;
@@ -557,7 +613,7 @@
   }
 
   .chip:hover {
-    background: rgba(18, 18, 18, 0.1);
+    background: rgb(var(--tint) / calc(0.1 * var(--tint-k)));
   }
 
   .chip:active {
@@ -1016,10 +1072,10 @@ html:has(dialog[open]) {
     display: flex;
     align-items: center;
     padding: 0.25rem 0.625rem 0.25rem 0.375rem;
-    border: 1px solid rgba(18, 18, 18, 0.07);
+    border: 1px solid rgb(var(--tint) / calc(0.07 * var(--tint-k)));
     border-radius: 999px;
-    background: #fff;
-    box-shadow: 0 2px 12px rgba(18, 18, 18, 0.06);
+    background: var(--popover);
+    box-shadow: 0 2px 12px rgb(var(--shadow) / calc(0.06 * var(--shadow-k)));
     color: var(--ink);
     font-size: 0.75rem;
     font-weight: 400;
@@ -1286,7 +1342,7 @@ html:has(dialog[open]) {
   .code__body {
     margin: 0;
     padding: 0.625rem 1rem 0.875rem;
-    color: #2e2e2e;
+    color: var(--code-ink);
     font-family: var(--mono);
     font-size: 0.78125rem;
     line-height: 1.25rem;
@@ -1337,7 +1393,7 @@ html:has(dialog[open]) {
   }
 
   .code__line[data-on] {
-    background: rgba(18, 18, 18, 0.05);
+    background: rgb(var(--tint) / calc(0.05 * var(--tint-k)));
   }
 
   /* The rest of a longer sample: opens in place, the numbering carries on. */
@@ -1408,12 +1464,12 @@ html:has(dialog[open]) {
   }
 
   .tok-string {
-    color: #0a6470;
+    color: var(--code-string);
   }
 
   .tok-number,
   .tok-constant {
-    color: #8f5510;
+    color: var(--code-number);
   }
 
   .tok-keyword {
@@ -1427,7 +1483,7 @@ html:has(dialog[open]) {
   }
 
   .tok-punctuation {
-    color: #707070;
+    color: var(--code-punctuation);
   }
 
   /* A phone has room for about forty characters: drop the numbers and a little size. */
@@ -1624,7 +1680,7 @@ html:has(dialog[open]) {
   }
 
   .scene__chip[aria-pressed="true"] {
-    background: rgba(18, 18, 18, 0.06);
+    background: rgb(var(--tint) / calc(0.06 * var(--tint-k)));
     color: var(--ink);
   }
 

@@ -65,8 +65,9 @@
   bottom: 5cqw;
   padding: 1.6cqw 2cqw;
   border-radius: 0.9cqw;
-  background: #fff;
-  color: #2e2e2e;
+  /* The schedule data: a panel of the page, so it follows the theme. */
+  background: var(--popover);
+  color: var(--code-ink);
   font-family: var(--mono);
   font-size: max(8px, 1.55cqw);
   line-height: 1.85;
@@ -76,7 +77,7 @@
   display: flex;
   justify-content: space-between;
   margin-bottom: 0.5cqw;
-  color: #6b6b6b;
+  color: var(--ink-2);
 }
 
 .cols,
@@ -91,14 +92,14 @@
 }
 
 .cols {
-  color: #a3a3a3;
+  color: var(--ink-3);
 }
 
 /* --on: 1 for the week being versioned. */
 .row {
   --on: 0;
-  background: rgba(18, 18, 18, calc(var(--on) * 0.06));
-  color: color-mix(in srgb, #121212 calc(40% + var(--on) * 60%), #ffffff);
+  background: rgb(var(--tint) / calc(var(--on) * 0.06 * var(--tint-k)));
+  color: color-mix(in srgb, var(--ink) calc(40% + var(--on) * 60%), var(--popover));
 }
 
 .row > span {

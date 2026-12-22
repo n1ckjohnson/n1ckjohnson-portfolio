@@ -9,7 +9,7 @@
   overflow: hidden;
   border-radius: 1cqw;
   background: #fff;
-  box-shadow: 0 0.3cqw 1.6cqw rgba(18, 18, 18, 0.08);
+  box-shadow: 0 0.3cqw 1.6cqw rgb(var(--shadow) / calc(0.08 * var(--shadow-k)));
 }
 
 .tall {

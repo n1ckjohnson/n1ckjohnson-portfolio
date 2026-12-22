@@ -10,7 +10,7 @@
   overflow: hidden;
   border-radius: 0.8cqw;
   background: #fff;
-  box-shadow: 0 0.4cqw 2cqw rgba(18, 18, 18, 0.1);
+  box-shadow: 0 0.4cqw 2cqw rgb(var(--shadow) / calc(0.1 * var(--shadow-k)));
   transform-origin: 0 0;
   cursor: default;
 }
@@ -44,7 +44,7 @@
   overflow: hidden;
   border-radius: 0.6cqw;
   background: #fff;
-  box-shadow: 0 0.3cqw 1.2cqw rgba(18, 18, 18, 0.08);
+  box-shadow: 0 0.3cqw 1.2cqw rgb(var(--shadow) / calc(0.08 * var(--shadow-k)));
   transition: box-shadow var(--dur-quick) var(--ease-out);
 }
 
@@ -56,5 +56,5 @@
 
 .root[data-batch] .frame:hover,
 .cell:hover {
-  box-shadow: 0 0.5cqw 2cqw rgba(18, 18, 18, 0.16);
+  box-shadow: 0 0.5cqw 2cqw rgb(var(--shadow) / calc(0.16 * var(--shadow-k)));
 }

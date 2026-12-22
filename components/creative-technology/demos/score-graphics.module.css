@@ -10,7 +10,7 @@
   overflow: hidden;
   border-radius: 0.8cqw;
   background: #121212;
-  box-shadow: 0 0.4cqw 1.8cqw rgba(18, 18, 18, 0.1);
+  box-shadow: 0 0.4cqw 1.8cqw rgb(var(--shadow) / calc(0.1 * var(--shadow-k)));
 }
 
 .frame[data-format="wide"] {
@@ -48,7 +48,7 @@
   overflow: hidden;
   border-radius: 0.8cqw;
   background: #121212;
-  box-shadow: 0 0.4cqw 2cqw rgba(18, 18, 18, 0.14);
+  box-shadow: 0 0.4cqw 2cqw rgb(var(--shadow) / calc(0.14 * var(--shadow-k)));
   transform-origin: 0 0;
 }
 
@@ -71,7 +71,7 @@
   overflow: hidden;
   border-radius: 0.8cqw;
   background: #121212;
-  box-shadow: 0 0.4cqw 2cqw rgba(18, 18, 18, 0.14);
+  box-shadow: 0 0.4cqw 2cqw rgb(var(--shadow) / calc(0.14 * var(--shadow-k)));
 }
 
 .rowCard img {

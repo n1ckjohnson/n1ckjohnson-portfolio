@@ -98,7 +98,8 @@
   padding: 0.125rem 0.5rem;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.88);
-  color: var(--ink-2);
+  /* Always a light chip over the photograph, in either theme. */
+  color: #6b6b6b;
   font-size: 0.75rem;
   line-height: 1.25rem;
   pointer-events: none;

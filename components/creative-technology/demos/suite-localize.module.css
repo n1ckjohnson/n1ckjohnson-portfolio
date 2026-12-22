@@ -9,7 +9,7 @@
   overflow: hidden;
   border-radius: 0.6cqw;
   background: #fff;
-  box-shadow: 0 0.3cqw 1.6cqw rgba(18, 18, 18, 0.1);
+  box-shadow: 0 0.3cqw 1.6cqw rgb(var(--shadow) / calc(0.1 * var(--shadow-k)));
 }
 
 .hero {
