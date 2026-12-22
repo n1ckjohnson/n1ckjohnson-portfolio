@@ -15,6 +15,7 @@ type GalleryProps = {
   title: string;
   groups: GalleryGroupData[];
   columns: 3 | 4;
+  layout?: "feature";
 };
 
 const GRID = {
@@ -27,11 +28,24 @@ const SIZES = {
   4: "(min-width: 1008px) 232px, (min-width: 640px) 25vw, 50vw",
 };
 
+/*
+ * The feature layout: a lead image twice the width of the others, spanning
+ * both rows on the left, with a 2×2 grid beside it. On a phone the lead runs
+ * full width and the 2×2 sits under it.
+ */
+// The lead column is 50% minus 0.6 of a gap: exactly the width at which a
+// 4:5 lead matches the height of two 4:5 rows and the gap between them.
+const FEATURE_GRID = "grid grid-cols-2 gap-2 sm:grid-cols-[calc(50%-0.45rem)_1fr_1fr] sm:gap-3";
+const FEATURE_SIZES = {
+  lead: "(min-width: 1008px) 480px, (min-width: 640px) 50vw, 100vw",
+  rest: "(min-width: 1008px) 240px, (min-width: 640px) 25vw, 50vw",
+};
+
 /**
  * Grid of supporting media with a modal viewer. Uses the native <dialog>
  * for focus containment, Escape and inert background; motion is CSS.
  */
-export function Gallery({ title, groups, columns }: GalleryProps) {
+export function Gallery({ title, groups, columns, layout }: GalleryProps) {
   const flat = useMemo(
     () => groups.flatMap((group) => group.items.map((item) => ({ item, label: group.label }))),
     [groups]
@@ -85,27 +99,38 @@ export function Gallery({ title, groups, columns }: GalleryProps) {
           return (
             <div key={group.label ?? start}>
               {group.label ? <p className="mb-3 text-small text-ink-2">{group.label}</p> : null}
-              <ul className={cn("grid items-start gap-2 sm:gap-3", GRID[columns])}>
-                {group.items.map((item, i) => (
-                  <li key={item.src}>
-                    <button
-                      type="button"
-                      onClick={(event) => open(start + i, event.currentTarget)}
-                      aria-label={`View ${title}, image ${start + i + 1} of ${total}`}
-                      className="group block w-full cursor-zoom-in overflow-hidden rounded-s bg-surface"
-                    >
-                      <RevealImage
-                        src={item.src}
-                        alt=""
-                        width={item.width}
-                        height={item.height}
-                        sizes={SIZES[columns]}
-                        unoptimized={item.kind === "animated"}
-                        className="block h-auto w-full transition-[opacity,transform] duration-base ease-out group-hover:opacity-90"
-                      />
-                    </button>
-                  </li>
-                ))}
+              <ul className={layout === "feature" ? FEATURE_GRID : cn("grid items-start gap-2 sm:gap-3", GRID[columns])}>
+                {group.items.map((item, i) => {
+                  // In the feature layout the lead fills the height of both rows beside it.
+                  const lead = layout === "feature" && i === 0;
+                  const sizes = layout === "feature" ? FEATURE_SIZES[lead ? "lead" : "rest"] : SIZES[columns];
+                  return (
+                    <li key={item.src} className={lead ? "col-span-2 sm:col-span-1 sm:row-span-2" : undefined}>
+                      <button
+                        type="button"
+                        onClick={(event) => open(start + i, event.currentTarget)}
+                        aria-label={`View ${title}, image ${start + i + 1} of ${total}`}
+                        className={cn(
+                          "group block w-full cursor-zoom-in overflow-hidden rounded-s bg-surface",
+                          lead && "sm:h-full"
+                        )}
+                      >
+                        <RevealImage
+                          src={item.src}
+                          alt=""
+                          width={item.width}
+                          height={item.height}
+                          sizes={sizes}
+                          unoptimized={item.kind === "animated"}
+                          className={cn(
+                            "block h-auto w-full transition-[opacity,transform] duration-base ease-out group-hover:opacity-90",
+                            lead && "sm:h-full sm:object-cover"
+                          )}
+                        />
+                      </button>
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           );

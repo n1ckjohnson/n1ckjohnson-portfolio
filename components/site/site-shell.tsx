@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { SiteFooter } from "@/components/site/site-footer";
+import { LinkPreviewLayer } from "@/components/site/link-preview";
 
 /**
  * The shell every page shares: the main landmark and the footer. There is
@@ -11,6 +12,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
     <div className="shell">
       <main id="main">{children}</main>
       <SiteFooter />
+      <LinkPreviewLayer />
     </div>
   );
 }

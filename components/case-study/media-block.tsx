@@ -32,7 +32,7 @@ export function MediaBlockView({ block, slug, title }: { block?: MediaBlock; slu
 
   return (
     <div className="wide spaced">
-      <Gallery title={title} groups={groups} columns={block.columns} />
+      <Gallery title={title} groups={groups} columns={block.columns} layout={block.layout} />
     </div>
   );
 }

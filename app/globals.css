@@ -172,6 +172,21 @@
     font-weight: inherit;
   }
 
+  /*
+   * The homepage uses exactly two text colours: --ink for the name, the
+   * introduction and all primary text, and a lighter grey for the role,
+   * labels and supporting text. Scoped to the homepage column, so the
+   * footer and other pages keep their own values.
+   */
+  .home {
+    --ink-2: #8f8f8f;
+  }
+
+  /* The name sits at the weight of the body text, not above it. */
+  .home h1 {
+    font-weight: inherit;
+  }
+
   /* ── Lists of links ───────────────────────────────────────────────── */
 
   .rows {
@@ -942,50 +957,6 @@ html:has(dialog[open]) {
     transform: rotate(180deg);
   }
 
-  /*
-   * Roles held at one organization, most recent first. A hairline joins
-   * them, with a small mark at each role, so the list reads as one path.
-   */
-  .progression > li {
-    position: relative;
-    padding-left: 1.125rem;
-  }
-
-  .progression > li + li {
-    margin-top: 0.875rem;
-  }
-
-  .progression > li::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 0.5625rem;
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    background: var(--ink-3);
-  }
-
-  .progression > li:first-child::before {
-    background: var(--ink);
-  }
-
-  /* The line runs from one mark to the next, never past the last. */
-  .progression > li:not(:last-child)::after {
-    content: "";
-    position: absolute;
-    left: 2px;
-    top: 1.0625rem;
-    bottom: -0.875rem;
-    width: 1px;
-    background: var(--line-strong);
-  }
-
-  /* A short list of facts: what, where, when. */
-  .record + .record {
-    margin-top: 0.875rem;
-  }
-
   /* ── Footer ───────────────────────────────────────────────────────── */
 
   .footer {
@@ -1025,6 +996,79 @@ html:has(dialog[open]) {
     display: inline-block;
     margin: -0.625rem -0.375rem;
     padding: 0.625rem 0.375rem;
+  }
+
+  /*
+   * Link previews: one floating pill shared by every link that has one
+   * (components/site/link-preview.tsx). The outer layer is moved by script;
+   * the pill inside fades and scales, so the two never fight.
+   */
+  .link-preview {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 60;
+    pointer-events: none;
+    will-change: transform;
+  }
+
+  .link-preview__pill {
+    display: flex;
+    align-items: center;
+    padding: 0.25rem 0.625rem 0.25rem 0.375rem;
+    border: 1px solid rgba(18, 18, 18, 0.07);
+    border-radius: 999px;
+    background: #fff;
+    box-shadow: 0 2px 12px rgba(18, 18, 18, 0.06);
+    color: var(--ink);
+    font-size: 0.75rem;
+    font-weight: 400;
+    line-height: 1rem;
+    white-space: nowrap;
+    opacity: 0;
+    transform: scale(0.98);
+    transform-origin: top left;
+    transition:
+      opacity 110ms var(--ease-out),
+      transform 110ms var(--ease-out);
+  }
+
+  .link-preview__pill[data-visible="true"] {
+    opacity: 1;
+    transform: none;
+    transition-duration: 140ms;
+  }
+
+  .link-preview__item {
+    display: none;
+    align-items: center;
+    gap: 0.3125rem;
+  }
+
+  .link-preview__item[data-active="true"] {
+    display: flex;
+  }
+
+  .link-preview__icon {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    min-width: 0.875rem;
+    height: 1rem;
+  }
+
+  .link-preview__icon > img,
+  .link-preview__icon > svg {
+    display: block;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .link-preview__pill,
+    .link-preview__pill[data-visible="true"] {
+      transform: none;
+      transition: opacity 80ms linear;
+    }
   }
 
   /*

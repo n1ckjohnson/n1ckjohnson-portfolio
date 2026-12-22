@@ -14,23 +14,21 @@ export const identity = {
 
 /** Shown when "More info" is opened, before the lists. */
 export const about =
-  "Most of what I build connects design, software and automation. Recurring work like weekly graphics, campaign suites and motion versions gets made with less repetition, and every file stays editable for the designer who finishes it.";
+  "I build tools that automate parts of creative production, from game-week assets and campaign suites to motion graphics.";
 
-export type Role = { role: string; dates: string };
+export type Role = { role: string; organization?: string; dates: string };
 
-/** One organization, with the roles held there, most recent first. */
-export type Position = { organization: string; dates: string; roles: Role[] };
+/** The role held now. */
+export const currently: Role = {
+  role: "Junior Graphic Designer",
+  organization: "Jacksonville Jaguars",
+  dates: "November 2023–present",
+};
 
-export const experience: Position[] = [
-  {
-    organization: "Jacksonville Jaguars",
-    dates: "2022 to present",
-    roles: [
-      { role: "Junior Graphic Designer", dates: "November 2023 to present" },
-      { role: "Graphic Design Contractor", dates: "June 2023 to November 2023" },
-      { role: "Graphic Design Intern", dates: "December 2022 to May 2023" },
-    ],
-  },
+/** Earlier roles, most recent first. Both were also at the Jacksonville Jaguars. */
+export const previously: Role[] = [
+  { role: "Graphic Design Contractor", dates: "June–November 2023" },
+  { role: "Graphic Design Intern", dates: "December 2022–May 2023" },
 ];
 
 export type School = { school: string; degree: string; detail?: string; dates?: string };
@@ -39,14 +37,14 @@ export const education: School[] = [
   { school: "University of North Florida", degree: "B.B.A. Marketing", detail: "Minor in Digital Media and Analytics" },
 ];
 
-export type ContactLink = { label: string; href: string };
+export type ContactLink = { label: string; href: string; preview?: "instagram" | "x" | "linkedin" };
 
 /** The footer, left to right. */
 export const contact: ContactLink[] = [
   { label: "Email", href: "mailto:nickjohnson1397@gmail.com" },
-  { label: "Instagram", href: "https://www.instagram.com/n1ckmade/" },
-  { label: "X", href: "https://x.com/n1ckmade" },
-  { label: "LinkedIn", href: "https://linkedin.com/in/nickjohnson1397/" },
+  { label: "Instagram", href: "https://www.instagram.com/n1ckmade/", preview: "instagram" },
+  { label: "X", href: "https://x.com/n1ckmade", preview: "x" },
+  { label: "LinkedIn", href: "https://linkedin.com/in/nickjohnson1397/", preview: "linkedin" },
 ];
 
 /** Where the footer clock is set. An IANA zone, so daylight saving is handled for us. */

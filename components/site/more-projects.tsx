@@ -15,7 +15,7 @@ export function MoreProjects({ title, children }: { title: string; children: Rea
 
   return (
     <>
-      <h2>
+      <h2 className="label">
         <button {...button} className="fold">
           <span>{title}</span>
           <svg viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

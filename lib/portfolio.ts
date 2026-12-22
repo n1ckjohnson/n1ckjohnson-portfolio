@@ -25,6 +25,31 @@ export const publicEntries: Entry[] = projects
     project,
   }));
 
+/**
+ * The order of the "More creative projects" grid on the homepage. Only the
+ * grid follows it; case-study previous / next keeps the order above. A public
+ * project missing from this list is shown after the listed ones.
+ */
+const HOME_ORDER = [
+  "prowler-throwback",
+  "london-series-2026",
+  "pro-bowl-campaign",
+  "small-market-team",
+  "social-content-systems",
+  "orlando-2027",
+  "nfl-draft-creative",
+  "sms-subscriber-growth",
+  "season-tickets-2025",
+  "youve-been-spotted",
+];
+
+const homeRank = (slug: string) => {
+  const rank = HOME_ORDER.indexOf(slug);
+  return rank === -1 ? HOME_ORDER.length : rank;
+};
+
+export const homeEntries: Entry[] = [...publicEntries].sort((a, b) => homeRank(a.slug) - homeRank(b.slug));
+
 export function getEntry(slug: string): Entry | undefined {
   return publicEntries.find((entry) => entry.slug === slug);
 }

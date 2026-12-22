@@ -13,8 +13,13 @@ export type GalleryGroup = {
 };
 
 export type MediaBlock =
-  | { type: "image"; file: "break" | "break-2"; label?: string; alt?: string }
-  | { type: "gallery"; groups: GalleryGroup[]; columns: 3 | 4 };
+  /** One image across the full content width. `file` is a base name in /public/work/<slug>/. */
+  | { type: "image"; file: string; label?: string; alt?: string }
+  /**
+   * `feature`: the first image is the large lead, spanning two rows on the
+   * left, with the rest as a 2×2 grid beside it (stacked under it on a phone).
+   */
+  | { type: "gallery"; groups: GalleryGroup[]; columns: 3 | 4; layout?: "feature" };
 
 export type CreativeLayout = {
   mid?: MediaBlock;
@@ -56,12 +61,17 @@ export const CREATIVE_LAYOUTS: Record<string, CreativeLayout> = {
     bottom: {
       type: "gallery",
       columns: 3,
-      groups: [
-        { label: "It's About Us Campaign", match: /^about-us-\d+\./ },
-        { label: "2024 Prowler Throwback Website Takeover", match: /^launch-\d+\./ },
-      ],
+      layout: "feature",
+      groups: [{ label: "It's About Us Campaign", match: /^about-us-\d+\./ }],
     },
-    closing: { type: "image", file: "break", label: "Prowler Throwback Pro Shop Event", alt: "Pro Shop Event" },
+    // The 2024 website takeover (launch-*) and the Pro Shop event (break.png)
+    // are no longer shown. Their files stay in /public/work/prowler-throwback.
+  },
+
+  "sms-subscriber-growth": {
+    mid: DEFAULT_LAYOUT.mid,
+    // The 16:9 graphic on its own at full width; the 9:16 (support-1) is not shown.
+    bottom: { type: "image", file: "support-2", alt: "campaign graphic" },
   },
 
   "pro-bowl-campaign": {

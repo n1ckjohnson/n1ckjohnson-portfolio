@@ -1,10 +1,11 @@
 import Link from "next/link";
-import { about, education, experience, identity } from "@/content/profile";
+import { about, currently, education, identity, previously } from "@/content/profile";
 import { RevealImage } from "@/components/media/reveal-image";
 import { MoreInfo } from "@/components/site/more-info";
 import { MoreProjects } from "@/components/site/more-projects";
+import { linkPreview } from "@/components/site/link-preview-attr";
 import { listProjects } from "@/lib/creative-technology/projects";
-import { publicEntries, workHref } from "@/lib/portfolio";
+import { homeEntries, workHref } from "@/lib/portfolio";
 import { findMedia, workDir } from "@/lib/media";
 
 /**
@@ -17,7 +18,7 @@ import { findMedia, workDir } from "@/lib/media";
 export default function HomePage() {
   const projects = listProjects();
 
-  const work = publicEntries.map((entry) => ({
+  const work = homeEntries.map((entry) => ({
     slug: entry.slug,
     href: workHref(entry.slug),
     title: entry.title,
@@ -26,7 +27,7 @@ export default function HomePage() {
   }));
 
   return (
-    <div className="col pt-10 sm:pt-20">
+    <div className="home col pt-10 sm:pt-20">
       <header>
         <h1 className="text-ink">{identity.name}</h1>
         <p className="text-ink-2">{identity.role}</p>
@@ -35,7 +36,7 @@ export default function HomePage() {
       <section id="more-info" className="mt-8 scroll-mt-10" aria-label="About">
         <p>
           I&rsquo;m a designer with the{" "}
-          <a href={identity.employer.href} target="_blank" rel="noreferrer" className="link">
+          <a href={identity.employer.href} target="_blank" rel="noreferrer" className="link" {...linkPreview("jaguars")}>
             {identity.employer.name}
           </a>
           , working on fan-facing creative and the production systems behind it.
@@ -44,31 +45,30 @@ export default function HomePage() {
         <MoreInfo>
           <p className="pt-4">{about}</p>
 
-          <h2 className="label mt-8">Experience</h2>
-          {experience.map((place) => (
-            <div key={place.organization} className="mt-3">
-              <p>
-                {place.organization} <span className="text-ink-2">{place.dates}</span>
-              </p>
-              <ol className="progression mt-2.5">
-                {place.roles.map((item) => (
-                  <li key={item.role}>
-                    <p>{item.role}</p>
-                    <p className="text-ink-2">{item.dates}</p>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          ))}
+          <h2 className="label mt-8">Currently</h2>
+          <div className="mt-3">
+            <p>{currently.role}</p>
+            <p className="text-ink-2">
+              {currently.organization} · <span className="whitespace-nowrap">{currently.dates}</span>
+            </p>
+          </div>
+
+          <h2 className="label mt-6">Previously</h2>
+          <ul>
+            {previously.map((item) => (
+              <li key={item.role} className="mt-3">
+                <p>{item.role}</p>
+                <p className="text-ink-2">{item.dates}</p>
+              </li>
+            ))}
+          </ul>
 
           <h2 className="label mt-8">Education</h2>
-          <ul className="mt-3">
+          <ul>
             {education.map((item) => (
-              <li key={item.school} className="record">
+              <li key={item.school} className="mt-3">
                 <p>{item.school}</p>
-                <p className="text-ink-2">{item.degree}</p>
-                {item.detail ? <p className="text-ink-2">{item.detail}</p> : null}
-                {item.dates ? <p className="text-ink-2">{item.dates}</p> : null}
+                <p className="text-ink-2">{[item.degree, item.detail, item.dates].filter(Boolean).join(" · ")}</p>
               </li>
             ))}
           </ul>

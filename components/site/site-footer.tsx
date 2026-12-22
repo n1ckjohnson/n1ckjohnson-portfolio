@@ -1,5 +1,6 @@
 import { contact, home } from "@/content/profile";
 import { LocalClock } from "@/components/site/local-clock";
+import { linkPreview } from "@/components/site/link-preview-attr";
 
 /**
  * One row at the bottom of every page: the time in Jacksonville on the
@@ -14,7 +15,11 @@ export function SiteFooter() {
         <ul className="footer__links">
           {contact.map((item) => (
             <li key={item.label}>
-              <a href={item.href} {...(item.href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}>
+              <a
+                href={item.href}
+                {...(item.preview ? linkPreview(item.preview) : {})}
+                {...(item.href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}
+              >
                 {item.label}
               </a>
             </li>
