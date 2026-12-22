@@ -53,15 +53,18 @@ export const metadata: Metadata = {
   },
 };
 
-// Both themes are declared up front so the browser paints the right one first;
-// the colours match --bg in app/globals.css.
+// Light by default; the theme script repoints this when the page is dark.
 export const viewport: Viewport = {
-  colorScheme: "light dark",
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#121212" },
-  ],
+  themeColor: "#ffffff",
 };
+
+/*
+ * Sets data-theme on <html> before first paint, so there is never a flash.
+ * Phones and tablets (no fine pointer) follow the operating system and switch
+ * live with it. Desktops start light and use the saved toggle choice.
+ * window.__theme re-applies after the toggle saves a choice.
+ */
+const themeScript = `(function(){var d=document.documentElement,f=matchMedia("(hover: hover) and (pointer: fine)"),o=matchMedia("(prefers-color-scheme: dark)");function a(){var t="light";if(f.matches){try{if(localStorage.getItem("theme")==="dark")t="dark"}catch(e){}}else if(o.matches)t="dark";d.setAttribute("data-theme",t);var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",t==="dark"?"#0a0a0a":"#ffffff")}a();o.addEventListener("change",a);f.addEventListener("change",a);document.addEventListener("DOMContentLoaded",a);window.__theme=a})()`;
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -93,6 +96,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         {/* Marks JS as available before first paint, so reveal-on-load
             styles never hide content when scripts don't run. */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </head>
       <body className="font-sans text-body">

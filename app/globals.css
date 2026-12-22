@@ -73,19 +73,20 @@
 }
 
 /*
- * Dark follows the operating system and nothing else: no toggle, no script.
- * The browser picks this before first paint and switches live when the
- * system does. The page and its text swap the same two neutrals; real work
- * keeps its own colours.
+ * Dark mode. The head script in app/layout.tsx sets data-theme before first
+ * paint: on a phone or tablet it follows the operating system (and switches
+ * live); on a desktop it starts light and follows the toggle. The page and
+ * its text swap the same two neutrals; real work keeps its own colours.
+ * Background values match reedhollett.com.
  */
-@media (prefers-color-scheme: dark) {
-  :root {
+@media all {
+  :root[data-theme="dark"] {
     color-scheme: dark;
 
-    --bg: #121212;
-    --surface: #1c1c1c;
+    --bg: #0a0a0a;
+    --surface: #171717;
     --ink: #f2f2f2;
-    /* 5.9:1 on #121212. */
+    /* 6.3:1 on #0a0a0a. */
     --ink-2: #8f8f8f;
     --ink-3: #5c5c5c;
     --line: rgba(242, 242, 242, 0.1);
@@ -98,8 +99,8 @@
     --tint-k: 1.5;
     --shadow: 0 0 0;
     --shadow-k: 2.5;
-    --raised: #3a3a3a;
-    --popover: #242424;
+    --raised: #2e2e2e;
+    --popover: #171717;
 
     --code-ink: #d6d6d6;
     --code-string: #62c3d0;
@@ -869,6 +870,48 @@ html:has(dialog[open]) {
 
   .shell > main {
     flex: 1 0 auto;
+  }
+
+  /*
+   * The theme toggle: a quiet dot in the top-right corner, desktop only.
+   * Phones and tablets follow the system and never show it.
+   */
+  .theme-toggle {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    z-index: 40;
+    display: none;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 999px;
+    color: var(--ink-3);
+    transition:
+      color var(--dur-quick) var(--ease-out),
+      background-color var(--dur-quick) var(--ease-out);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .theme-toggle {
+      display: grid;
+    }
+  }
+
+  .theme-toggle:hover {
+    background: var(--surface);
+    color: var(--ink-2);
+  }
+
+  .theme-toggle > span {
+    width: 0.625rem;
+    height: 0.625rem;
+    border-radius: 999px;
+    background: currentColor;
+  }
+
+  .theme-toggle:focus-visible {
+    border-radius: 999px;
   }
 
   /* ── A plain list of links ────────────────────────────────────────── */
