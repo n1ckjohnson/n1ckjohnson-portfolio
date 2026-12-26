@@ -3,17 +3,26 @@ import { CREATIVE_LAYOUTS, DEFAULT_LAYOUT } from "@/content/creative-layouts";
 import { findMedia, mediaItem, workDir } from "@/lib/media";
 import { Media } from "@/components/media/media";
 import { MediaBlockView } from "@/components/case-study/media-block";
-import { CaseHeader, CaseSection, FlowSequence, PlainList, Prose } from "@/components/case-study/parts";
+import { CASE_CURATION } from "@/content/case-study-curation";
+import { CaseHeader, CaseSection, PlainList, Prose } from "@/components/case-study/parts";
 
 /**
- * Template for the design case studies. Content comes straight from
- * content/projects.ts; media arrangement from content/creative-layouts.ts.
- * Text keeps to the reading column. Media may use the wider stage.
+ * Template for the design case studies. Copy comes from content/projects.ts,
+ * what is shown of it from content/case-study-curation.ts, and the media
+ * arrangement from content/creative-layouts.ts. Text keeps to the reading
+ * column. Media may use the wider stage.
+ *
+ * The work leads: summary and credits, the lead image, a short opening, the
+ * project's media, then a few notes. No section is forced on every project.
  */
 export function CreativeCaseStudy({ project, label }: { project: Project; label: string }) {
   const { slug, title } = project;
   const hero = findMedia(workDir(slug), "hero") ?? (project.heroMedia ? mediaItem(project.heroMedia.src) : null);
   const layout = CREATIVE_LAYOUTS[slug] ?? DEFAULT_LAYOUT;
+  const curation = CASE_CURATION[slug];
+  const showOpening = curation?.opening !== false;
+  // Notes mix decisions (no full stop) and outcome sentences (full stop); as a list they read alike.
+  const notes = (curation ? curation.notes : project.decisions).map((note) => note.replace(/\.$/, ""));
 
   return (
     <article>
@@ -36,27 +45,17 @@ export function CreativeCaseStudy({ project, label }: { project: Project; label:
         </div>
       ) : null}
 
-      <CaseSection label="Overview">
-        <Prose paragraphs={project.opening.split("\n").filter(Boolean)} />
-      </CaseSection>
+      {showOpening ? (
+        <CaseSection>
+          <Prose paragraphs={project.opening.split("\n").filter(Boolean)} />
+        </CaseSection>
+      ) : null}
 
       <MediaBlockView block={layout.mid} slug={slug} title={title} />
 
-      {project.decisions.length > 0 ? (
-        <CaseSection label="Decisions">
-          <PlainList items={project.decisions} />
-        </CaseSection>
-      ) : null}
-
-      {project.flow ? (
-        <CaseSection label="Flow">
-          <FlowSequence flow={project.flow} />
-        </CaseSection>
-      ) : null}
-
-      {project.outcome.length > 0 ? (
-        <CaseSection label="Outcome">
-          <Prose paragraphs={project.outcome} />
+      {notes.length > 0 ? (
+        <CaseSection label="Notes">
+          <PlainList items={notes} />
         </CaseSection>
       ) : null}
 

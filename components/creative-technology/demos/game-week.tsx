@@ -65,7 +65,7 @@ export function GameWeekEvidence({ project, media }: DemoProps<Config>) {
         <SuiteFanOut
           pieces={pieces}
           ratios={ratios}
-          summary={`${pieces.length} of the ${suite.total} Week 1 assets.`}
+          summary="Part of the Week 1 package, built from the same matchup data."
         />
       </figure>
     </div>

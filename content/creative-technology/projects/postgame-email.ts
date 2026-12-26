@@ -70,11 +70,6 @@ export const postgameEmail: Project<EmailDemo> = {
     "A modular workflow for recurring postgame emails. Photography, game outcome, content, visual theme and the next promoted matchup change with every game. The editable Photoshop master and the sliced-email export stay intact.",
   line: "The modular workflow behind the postgame email. The photography, the result and the next matchup change every game.",
   status: "production-tested",
-  statusNote: {
-    text: "2026 emails were built with scripted per-week passes. The manifest-driven pipeline is built and tested but has not yet run a live week.",
-    basis: "evidence",
-    tier: "internal",
-  },
   stack: ["Photoshop", "JavaScript automation", "Smart Objects", "Semantic image slots", "Outcome-based content logic", "Slice-preserving export"],
   automated: [
     "Placing photography into named slots, cover-fitted",
@@ -104,11 +99,7 @@ export const postgameEmail: Project<EmailDemo> = {
   ],
   facts: [
     { text: "Six semantic photo slots: Hero, three Moments, Highlights and Gallery.", basis: "evidence" },
-    { text: "The 2026 emails were built and exported by scripts written for each week.", basis: "evidence" },
-    { text: "A modular pipeline, tested but not yet used for a live week, derives the outcome from venue and result and checks that the next home game falls after the game date.", basis: "evidence" },
-    { text: "The current master exports nine slices, 4,983 pixels tall at 2,400 wide.", basis: "evidence" },
-    { text: "The modular pipeline's 230 logic checks pass (8 December 2026). Its PSD structure checks were not re-run, and slice count and size are not yet asserted.", basis: "evidence", tier: "internal" },
-    { text: "The documented rule that drops Moments for away wins was not applied to the 2026 away-win emails; they shipped with the full layout.", basis: "evidence", tier: "internal" },
+    { text: "The modular pipeline described here is built and tested, but has not yet produced a live week's email.", basis: "evidence" },
   ],
   code: [],
   mediaPrefix: "email/",

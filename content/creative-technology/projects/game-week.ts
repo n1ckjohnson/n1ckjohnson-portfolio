@@ -40,13 +40,8 @@ export const gameWeek: Project<GameWeekDemo> = {
   year: "2026",
   summary:
     "A Photoshop-based production system for recurring Game Week creative. Masters are versioned from schedule and matchup data: opponent, home or away, logos, date, time and location. The creative stays editable.",
-  line: "The system that versions the whole game-week package of assets for our digital platforms (website/app).",
+  line: "Versions the full game-week package for the Jaguars website and app from structured matchup data.",
   status: "production",
-  statusNote: {
-    text: "Weekly packages for Weeks 1 to 10 were built with scripted Photoshop jobs. A registry-driven panel is in development.",
-    basis: "evidence",
-    tier: "internal",
-  },
   stack: ["Photoshop (ExtendScript + UXP)", "JavaScript", "Game and template registries", "Protected creative masters", "Automated validation"],
   automated: [
     "Opponent mark, team order and the VS. or AT indicator",
@@ -78,21 +73,6 @@ export const gameWeek: Project<GameWeekDemo> = {
     { text: "UK versions use UK date and time formats and carry no presenting partner.", basis: "evidence" },
     { text: "Player art and some partner placement are intentionally left to the designer.", basis: "evidence" },
     { text: "The comparison overlay is calculated from the exports themselves. It is not drawn by hand.", basis: "evidence" },
-    {
-      text: "Nine weekly packages built in 2026: Weeks 1 to 6 and 8 to 10.",
-      basis: "evidence",
-      tier: "internal",
-    },
-    {
-      text: "The template registry lists 21 asset families: 6 automated, 7 semi-automated, the rest manual or live.",
-      basis: "evidence",
-      tier: "internal",
-    },
-    {
-      text: "The UXP panel has batch-run two templates across the 18-game schedule, 36 of 36 jobs. Weekly production currently runs through scripted jobs.",
-      basis: "evidence",
-      tier: "internal",
-    },
   ],
   code: [],
   mediaPrefix: "game-week/",

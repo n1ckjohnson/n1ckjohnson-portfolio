@@ -47,7 +47,7 @@ export function Prose({ paragraphs }: { paragraphs: string[] }) {
   );
 }
 
-/** Decisions, one to a line, with hairlines between them. */
+/** Notes, one to a line, with hairlines between them. */
 export function PlainList({ items }: { items: string[] }) {
   return (
     <ul className="border-t border-line">
@@ -57,28 +57,5 @@ export function PlainList({ items }: { items: string[] }) {
         </li>
       ))}
     </ul>
-  );
-}
-
-/** "A → B → C" set as one quiet line that wraps. */
-export function FlowSequence({ flow }: { flow: string }) {
-  const stages = flow
-    .split("→")
-    .map((stage) => stage.trim())
-    .filter(Boolean);
-
-  return (
-    <ol className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1" aria-label={`Flow: ${stages.join(", then ")}`}>
-      {stages.map((stage, i) => (
-        <li key={stage} className="flex items-baseline gap-x-2.5">
-          {i > 0 ? (
-            <span aria-hidden="true" className="text-ink-3">
-              →
-            </span>
-          ) : null}
-          <span>{stage}</span>
-        </li>
-      ))}
-    </ol>
   );
 }

@@ -21,7 +21,7 @@ export function TicketingSuitesDemo({ project, media }: DemoProps<TicketingDemo>
     media
   );
 
-  const scale = `${placements.length} of the ${totals.deliverables} files delivered for ${suite.week}, across ${totals.sizes} sizes.`;
+  const scale = "One creative, composed for each placement's format.";
 
   return (
     <figure className="wide">

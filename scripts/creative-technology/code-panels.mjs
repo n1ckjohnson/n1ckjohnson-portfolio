@@ -42,12 +42,12 @@ const SPEC = [
     root: "splash",
     file: "W08_IND_RIVALRIES_SPLASH/BUILD/tools/validate_w08.py",
     sha256: "1cb428bc37cc8819d88361a2412cb0fdf03bac6ff3ad1859d84d8980af870c45",
-    lines: [127, 149],
+    lines: [136, 149],
     title: "validate_w08.py",
     language: "py",
     runtime: "Python 3, NumPy, Pillow",
     note:
-      "Python, NumPy and Pillow. Lines 127–149, verbatim. The Week 8 acceptance check, run on every frame rendered from the delivered file: frames numbered 0 to 95, one canvas size, nothing in the protected band, and no see-through pixel above it. Any failure stops the delivery build.",
+      "Python, NumPy and Pillow. Lines 136–149, verbatim. The Week 8 acceptance check: every frame rendered from the delivered file must be numbered 0 to 95, share one canvas size, leave the protected band empty and stay opaque above it. Any failure stops the delivery build.",
   },
   {
     key: "localize",
@@ -55,12 +55,12 @@ const SPEC = [
     root: "sgt",
     file: "04_QA-CERTIFICATION/discovery/tooling/photoshop-runtime/localize-lib.jsx",
     sha256: "c4c441471f4660321ec83a6de05ee4a8efee3aaed72860352a5a1c04bc7cfea8",
-    lines: [88, 129],
+    lines: [110, 123],
     title: "localize-lib.jsx",
     language: "js",
     runtime: "Photoshop ExtendScript",
     note:
-      "Photoshop ExtendScript. Lines 88–129, verbatim. Replacing a text layer's contents resets its mixed styling, so the style runs are captured, mapped onto the Spanish text and written back. A run that straddles a translated word is refused, and the result is read back: the text and the number of runs must both survive.",
+      "Photoshop ExtendScript. Lines 110–123; leading indentation removed. Writing the Spanish text into a layer resets its mixed styling, so the style runs captured from the English are put back, then the layer is read back: the text and the number of runs must both survive.",
   },
   {
     key: "layout",
@@ -69,12 +69,12 @@ const SPEC = [
     file: "tools/psd/populate.jsx",
     revision: "305d7dcc5cefb44c4a3202cc1b4fd7d180e4242f",
     sha256: "50a494f99bd5c188b2068f26f2f2991dd5656520d7a9a22b17aebae32b03cd81",
-    lines: [946, 970],
+    lines: [946, 960],
     title: "populate.jsx",
     language: "js",
     runtime: "Photoshop ExtendScript",
     note:
-      "Photoshop ExtendScript. Lines 946–970, from the middle of the row layout, as they ran for the reports shown from Week 2 to Week 10; leading indentation removed. Rows are spaced on the height Photoshop actually produced, not the one asked for, and a report whose rows cannot fit stops with a named error instead of clipping.",
+      "Photoshop ExtendScript. Lines 946–960, from the middle of the row layout, as they ran for the reports shown from Week 2 to Week 10; leading indentation removed. Rows are spaced on the height Photoshop actually produced, not the one asked for, and a report whose rows cannot fit stops with a named error instead of clipping.",
   },
   {
     key: "deliver",
@@ -82,12 +82,12 @@ const SPEC = [
     root: "score",
     file: "ui/adapter/delivery.js",
     sha256: "d8958b83a1491c605acd6505880089b250a60a182124c7174c69f75b466ccaa6",
-    lines: [109, 187],
+    lines: [139, 153],
     title: "delivery.js",
     language: "js",
     runtime: "Node.js",
     note:
-      "Node.js. Lines 109–187 of the delivery step; leading indentation removed. Both formats are verified and staged before either delivered file is replaced, so a failed copy cannot leave a new 3:4 beside an old 9:16. The two final renames still run one after the other, so a crash between them could split the pair.",
+      "Node.js. Lines 139–153 of the delivery step; leading indentation removed. Both formats are copied beside their destinations and the copies re-verified before either delivered file is replaced, so a failed copy cannot leave a new 3:4 beside an old 9:16. The two final renames still run one after the other, so a crash between them could split the pair.",
   },
 ];
 

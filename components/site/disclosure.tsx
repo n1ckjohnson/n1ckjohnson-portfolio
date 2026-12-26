@@ -11,7 +11,7 @@ import { useCallback, useEffect, useState, useSyncExternalStore, type ReactNode 
  *    before first paint without a hydration mismatch;
  *  - coming back from a case study finds the list still open, so the page is
  *    the same height it was and the scroll position is restored correctly;
- *  - an address that names a region (/#design, /#more-info) opens it.
+ *  - an address that names a region (/#more-info) opens it.
  */
 
 const STORAGE_KEY = "nj:open-regions";
@@ -61,7 +61,7 @@ function subscribe(listener: () => void) {
 
 /**
  * @param id      Names the region. Also the id of the element it controls.
- * @param anchors Address fragments that should open it, e.g. ["design"].
+ * @param anchors Address fragments that should open it, e.g. ["more-info"].
  */
 export function useDisclosure(id: string, anchors: readonly string[] = []) {
   const isOpenNow = useSyncExternalStore(

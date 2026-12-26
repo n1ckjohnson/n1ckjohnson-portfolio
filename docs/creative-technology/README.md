@@ -62,7 +62,7 @@ Each project has a stable `id` (which also names its demonstration), a `slug` (i
 ### Rules the content follows
 
 - `status` says exactly how far a system has got. It is never rounded up. The carousel is "Architecture designed" and says what is still planned.
-- No time savings, output counts or accuracy figures are stated unless they were counted from files on disk. The ticketing counts (53 deliverables, 25 sizes) are read from the Week 8 shipping package.
+- No time savings, output counts or accuracy figures are stated unless they were counted from files on disk. Public copy describes what each system does, not its production history: week-by-week inventories, run counts, dates and development status are kept out of the page and recorded in the private editorial archive, kept locally and out of the repository (`docs/editorial-archive/`, git-ignored).
 - Demonstrations show results. None of them claims to be operating Photoshop. Where something is a model and not output, the caption says "Illustrative".
 - Code is only ever a verbatim excerpt of the working source, and only where it shows a real engineering decision. Four projects have one: Splash screens (`validate_w08.py`), Creative suite versioning (`localize-lib.jsx`), Injury report (`populate.jsx`) and Score graphics (`delivery.js`). The others show no code. Nothing is typed by hand: see "Code panels" below.
 - Only games that have been played are shown. Splash screens and Game Week headers are listed by an explicit allowlist in their content files; add a week once its game is over.

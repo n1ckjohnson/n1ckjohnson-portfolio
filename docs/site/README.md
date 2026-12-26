@@ -8,7 +8,7 @@ This file covers the whole site: the design rules, the layout system, the routes
 
 | Route | What it is |
 | --- | --- |
-| `/` | Name, one sentence, About opened in place, the eight Creative Technology projects, the design work behind a disclosure. |
+| `/` | Name, one sentence, About opened in place, the seven Creative Technology projects as a list of names, then the Creative projects as a grid of thumbnails, always shown. |
 | `/creative-technology` | One continuous page: every project as a section (`#<slug>`) with its demonstration, code and technical details. Table of contents in the margin. |
 | `/work/<slug>` | A design case study. These addresses have not changed. |
 | `/profile` | Redirects to About on the homepage (`/#more-info`). |

@@ -8,7 +8,7 @@
     "start": "next start",
     "lint": "eslint . --max-warnings=0",
     "typecheck": "tsc --noEmit --incremental false",
-    "test:ct": "node --test lib/creative-technology/*.test.ts lib/code/*.test.ts lib/time.test.ts",
+    "test:ct": "node --test lib/creative-technology/*.test.ts lib/code/*.test.ts lib/time.test.ts lib/case-study-curation.test.ts",
     "media": "node scripts/creative-technology/build-media.mjs",
     "qa": "node scripts/qa/sweep.mjs",
     "build:internal": "CT_AUDIENCE=internal next build"

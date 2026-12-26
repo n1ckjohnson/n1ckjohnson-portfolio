@@ -51,11 +51,6 @@ export const scoreGraphics: Project<ScoreDemo> = {
     "Automation for quarter and final score graphics in 3:4 and 9:16. A local control surface sets the period, the score and partner visibility, crops the photo for both formats and delivers verified outputs.",
   line: "The automation that sets the period, the score and the photo crop for quarter and final score graphics during the game.",
   status: "built",
-  statusNote: {
-    text: "Rehearsed end to end, then run on the 2026 Preseason Week 1 game day into a test folder. No recorded run delivered a published graphic.",
-    basis: "evidence",
-    tier: "internal",
-  },
   stack: ["Photoshop", "JavaScript automation", "Layer-ID targeting", "Game-state logic", "Runtime QA", "Layered PSD output"],
   automated: [
     "Setting the period and both scores on the template",
@@ -87,9 +82,7 @@ export const scoreGraphics: Project<ScoreDemo> = {
     { text: "Layers are targeted by ID from a template contract, never by name.", basis: "evidence" },
     { text: "Invalid scores and unsupported periods are refused before rendering.", basis: "evidence" },
     { text: "Rendered files are checked for pixel dimensions and the template is verified unchanged.", basis: "evidence" },
-    { text: "The automation sets Q1, Q2 for halftime, Q3 and FINAL. Its recorded runs are a full rehearsal and a game-day run into a test folder. The graphics shown are delivered files from two 2026 games and are not among those runs.", basis: "evidence" },
-    { text: "Test record from 15 August 2026: 112 core logic checks, 58 live Photoshop checks and a 23-point game-day preflight, all passing.", basis: "evidence", tier: "internal" },
-    { text: "The automated control surface covers Q1, Q2 (halftime), Q3 and FINAL. JAGS WIN is not one of its states.", basis: "evidence", tier: "internal" },
+    { text: "The automation sets Q1, Q2 for halftime, Q3 and FINAL. The graphics shown are delivered game-day files, not output from the automation.", basis: "evidence" },
   ],
   code: [CODE.deliver],
   mediaPrefix: "score/",

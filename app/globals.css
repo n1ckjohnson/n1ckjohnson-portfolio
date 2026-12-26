@@ -954,19 +954,6 @@ html:has(dialog[open]) {
     }
   }
 
-  /* The homepage list: a hairline between names, and one under the last. */
-  .links--ruled > li {
-    border-top: 1px solid var(--line);
-  }
-
-  .links--ruled > li:last-child {
-    border-bottom: 1px solid var(--line);
-  }
-
-  .links--ruled > li > a {
-    padding-block: 0.6875rem;
-  }
-
   /* ── Inline disclosure ────────────────────────────────────────────── */
 
   /*
@@ -1405,12 +1392,13 @@ html:has(dialog[open]) {
     font: inherit;
   }
 
+  /* --num-w: the line-number column, widened by the panel for three-digit numbers. */
   .code__line {
     display: block;
     margin-inline: -1rem;
-    padding-inline: calc(1rem + 2.125rem) 1rem;
+    padding-inline: calc(1rem + var(--num-w, 1.125rem) + 1rem) 1rem;
     counter-increment: line;
-    text-indent: -2.125rem;
+    text-indent: calc(-1 * (var(--num-w, 1.125rem) + 1rem));
     white-space: pre-wrap;
     overflow-wrap: anywhere;
     transition:
@@ -1422,7 +1410,7 @@ html:has(dialog[open]) {
   .code__line::before {
     content: counter(line);
     display: inline-block;
-    width: 1.125rem;
+    width: var(--num-w, 1.125rem);
     margin-right: 1rem;
     text-indent: 0;
     color: var(--ink-3);

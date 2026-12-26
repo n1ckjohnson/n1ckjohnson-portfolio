@@ -22,11 +22,6 @@ export const playerBirthday: Project<BirthdayDemo> = {
     "A structured production system around the Jaguars Social birthday template. Player data, imagery and signatures are processed in batches: image replacement, name updates, signature treatment, typography fitting and export.",
   line: "The system that turns the birthday template into a finished graphic for any player: photo, signature, name and number.",
   status: "built",
-  statusNote: {
-    text: "Production packages were built with it in October and November 2026.",
-    basis: "evidence",
-    tier: "internal",
-  },
   stack: ["Photoshop", "ExtendScript / JavaScript", "JSON configuration", "Smart Objects", "Batch processing", "Signature processing", "PSD / PNG output"],
   automated: [
     "Replacing the player image and aligning it to the layout",
@@ -56,8 +51,7 @@ export const playerBirthday: Project<BirthdayDemo> = {
     { text: "Outputs are 2160 × 2880, delivered as a layered PSD and a PNG.", basis: "evidence" },
     { text: "Signatures are matched exactly to the player. There is no fuzzy substitution.", basis: "evidence" },
     { text: "The designer can lock a layout for a player, and the batch respects it.", basis: "evidence" },
-    { text: "In the batch builder, face landmarks place each portrait on the layout's eye line.", basis: "evidence", tier: "internal" },
-    { text: "The graphics shown are finished 2026 graphics. The automation is being restored from a recovered copy of the original project; that copy has not been re-certified, and its own test suite does not yet pass.", basis: "evidence" },
+    { text: "The graphics shown are finished, delivered graphics.", basis: "evidence" },
   ],
   code: [],
   mediaPrefix: "birthday/",

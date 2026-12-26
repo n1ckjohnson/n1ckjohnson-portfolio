@@ -15,3 +15,7 @@ media-internal
 .next-internal
 # Visual QA captures (scripts/qa)
 .qa
+
+# Private editorial archives and local source files: kept on this Mac only
+/docs/editorial-archive/
+/sample psd/

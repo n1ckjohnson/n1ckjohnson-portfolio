@@ -66,11 +66,6 @@ export const splashScreens: Project<SplashDemo> = {
     "A versioning system for the Jaguars App splash-screen animation. Structured game data drives each matchup version, and the workflow automates production and export into the formats the app requires.",
   line: "The same game data versions the animation that opens the Jaguars App on game week: one Lottie file per game.",
   status: "production",
-  statusNote: {
-    text: "17 final deliveries for the 2026 season so far, including Rivalries, London and night editions.",
-    basis: "evidence",
-    tier: "internal",
-  },
   stack: ["JavaScript", "Lottie / JSON", "Structured game data", "Automated versioning and export", "Photoshop source assets", "Local rendering", "Frame validation"],
   automated: [
     "Building each matchup version from game data",
@@ -102,8 +97,6 @@ export const splashScreens: Project<SplashDemo> = {
     { text: "The approved motion is locked by hash. The step that builds the motion configuration refuses to run if the locked file has changed.", basis: "evidence" },
     { text: "The splash carries the matchup, week and presenting partner. It does not show date, time or location.", basis: "evidence" },
     { text: "The page plays the delivered Lottie files byte for byte.", basis: "evidence" },
-    { text: "Only games that have been played are shown here.", basis: "evidence" },
-    { text: "17 final delivery folders exist for 2026: preseason, regular season, Rivalries, London and two night editions.", basis: "evidence", tier: "internal" },
   ],
   code: [CODE.validate],
   mediaPrefix: "splash/",

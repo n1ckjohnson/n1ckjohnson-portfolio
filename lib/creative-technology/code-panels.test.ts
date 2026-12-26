@@ -25,7 +25,7 @@ const sha256 = (text: string) => createHash("sha256").update(text).digest("hex")
 
 /**
  * The approved inventory. `excerpt` is the SHA-256 of the panel text as
- * generated on 8 December 2026; a hand edit to code.ts changes it.
+ * generated on 25 December 2026 (shorter ranges of the same verified files); a hand edit to code.ts changes it.
  */
 const EXPECTED = {
   validate: {
@@ -33,32 +33,32 @@ const EXPECTED = {
     title: "validate_w08.py",
     language: "py",
     runtime: "Python 3, NumPy, Pillow",
-    lines: "127–149",
-    excerpt: "e18ef00b4c09ba18368fbf4a8408ce05ab939eaf8b07d4cf04bfb645a9f92b0d",
+    lines: "136–149",
+    excerpt: "e5e13073efdfbcf7ee893d5a628758c06e204bcc6cf815925a196a245ae8341c",
   },
   localize: {
     project: "ticketing-suites",
     title: "localize-lib.jsx",
     language: "js",
     runtime: "Photoshop ExtendScript",
-    lines: "88–129",
-    excerpt: "3ec6970708ea3830cf73081aa0a1c4a1f6244b5a3356e177b8370c2f259a6867",
+    lines: "110–123",
+    excerpt: "bc8af6886ce049a851d3bd3d1d88c164b3e9b0ff39722f84c828bc1bc38f36bb",
   },
   layout: {
     project: "injury-report",
     title: "populate.jsx",
     language: "js",
     runtime: "Photoshop ExtendScript",
-    lines: "946–970",
-    excerpt: "a784dbcf958848c4e0aaf0ada300ab2b37df6cbd433441b7f37d119ce36dea0f",
+    lines: "946–960",
+    excerpt: "6902f45b0eff2252d2219004d823d6dd1e364a80b8ee98c7a1a07c64cc97eabc",
   },
   deliver: {
     project: "score-graphics",
     title: "delivery.js",
     language: "js",
     runtime: "Node.js",
-    lines: "109–187",
-    excerpt: "8475445d798607b2ed6518d51444e20fc67f26b2cb8cf17ca793be0ecd030bd7",
+    lines: "139–153",
+    excerpt: "df8111ca356978be08acb6ef4350d2fbba3f85bba54e9575273a0bb7b1c5c6d0",
   },
 } as const;
 

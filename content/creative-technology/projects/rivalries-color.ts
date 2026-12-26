@@ -38,14 +38,9 @@ export const rivalriesColor: Project<RivalriesDemo> = {
   title: "Rivalries color",
   year: "2026",
   summary:
-    "A Photoshop color workflow for photography of the 2026 Rivalries uniform. The reference look is rebuilt as masked, editable adjustment layers, one group for each material, with a small tuning layer for each photograph.",
+    "A Photoshop color workflow for photography of the Rivalries uniform. The reference look is rebuilt as masked, editable adjustment layers, one group for each material, with a small tuning layer for each photograph.",
   line: "The Photoshop color workflow that matches Rivalries uniform photography to one reference look, material by material, with every correction kept editable.",
   status: "built",
-  statusNote: {
-    text: "Applied to seven photographs between 19 October and 2 November 2026: five from the studio and two from a game.",
-    basis: "evidence",
-    tier: "internal",
-  },
   stack: ["Photoshop", "Photoshop scripting", "Region masks", "Editable adjustment layers"],
   automated: [
     "Rebuilding the shared reference values as adjustment layers over each photograph",
@@ -76,7 +71,6 @@ export const rivalriesColor: Project<RivalriesDemo> = {
     { text: "The region outlines on this page are the working file's own layer masks, exported small. They were not drawn for the page.", basis: "evidence" },
     { text: "The comparison shows each photograph as shot and as exported. The page does not run the correction.", basis: "evidence" },
     { text: "Each image is calibrated and checked by a designer. The workflow does not run unattended.", basis: "brief" },
-    { text: "Parts of the build were scripted. Those scripts are not available to show, so this page shows the Photoshop work they produced rather than the code.", basis: "brief" },
   ],
   code: [],
   mediaPrefix: "rivalries/",

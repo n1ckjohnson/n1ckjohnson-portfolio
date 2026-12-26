@@ -70,11 +70,6 @@ export const ticketingSuites: Project<TicketingDemo> = {
     "Production workflows for single-game ticketing suites across many placements and aspect ratios. One creative becomes a coordinated package: game information, player imagery, typography and layout are adapted for each format rather than simply resized.",
   line: "The system that versions one creative into a full campaign suite, composing every placement for its format, in English and Spanish.",
   status: "production-tested",
-  statusNote: {
-    text: "Used to build complete 2026 suites. The one shown is Week 8, the Rivalries game.",
-    basis: "evidence",
-    tier: "internal",
-  },
   stack: ["Photoshop", "JavaScript / scripting", "Structured creative data", "Suite versioning", "AI-assisted production workflows", "Automated export and validation"],
   automated: [
     "Building each placement from a per-target plan",
@@ -102,18 +97,11 @@ export const ticketingSuites: Project<TicketingDemo> = {
     { label: "Export", detail: "Flattened deliverables and layered sources, by placement family." },
   ],
   facts: [
-    { text: "The counts on this page are read from the final shipping package, not estimated.", basis: "evidence" },
-    { text: "The suite shown is Week 8, Colts at Jaguars, played on 1 November 2026.", basis: "evidence" },
     { text: "Source files were hashed before and after the build to show nothing upstream was altered.", basis: "evidence" },
     { text: "The player cutout is placed at the same pixel size in both source compositions. Each format then adapts its position and scale.", basis: "evidence" },
     { text: "League placements were delivered as JPGs under 50 KB.", basis: "evidence" },
     { text: "Spanish versions translate the headline, the week and day, and the ticket link.", basis: "evidence" },
     { text: "AI-assisted here means the scripts were written and run with an AI coding assistant. No imagery is generated.", basis: "evidence" },
-    {
-      text: "Planning for the Week 8 suite sorted 61 targets into three classes: 15 matched a source aspect ratio, 21 kept the source's zones with adjusted margins, and 25 needed a composition of their own.",
-      basis: "evidence",
-      tier: "internal",
-    },
   ],
   code: [CODE.localize],
   mediaPrefix: "ticketing/",

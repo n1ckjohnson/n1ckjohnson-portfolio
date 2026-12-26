@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import type { CodeSample } from "@/content/creative-technology/types";
 import { highlight, linesOf } from "@/lib/code/highlight";
 import { cn } from "@/lib/cn";
@@ -55,6 +56,8 @@ export function CodeBlock({
   const from = lines[cut] && !lines[cut].length ? cut + 1 : cut;
   const rest = lines.slice(from);
   const label = `${sample.title}, ${ORIGIN[sample.origin].toLowerCase()}`;
+  // An excerpt is numbered as in its source file, so the numbers and the caption's range agree.
+  const first = sample.origin === "excerpt" && sample.source ? parseInt(sample.source.lines, 10) - 1 || 0 : 0;
 
   const render = (part: Line[], offset: number) =>
     part.map((line, index) => (
@@ -75,14 +78,18 @@ export function CodeBlock({
     ));
 
   return (
-    <figure className={cn("code", className)} data-picking={picking ? "true" : undefined}>
+    <figure
+      className={cn("code", className)}
+      data-picking={picking ? "true" : undefined}
+      style={first + lines.length >= 100 ? ({ "--num-w": "1.75rem" } as CSSProperties) : undefined}
+    >
       <figcaption className="code__head">
         <span className="code__title">{sample.title}</span>
         <span>{ORIGIN[sample.origin]}</span>
       </figcaption>
       {/* Focusable, so a long line can be scrolled into view from the keyboard. */}
       <pre className="code__body" tabIndex={0} aria-label={label}>
-        <code>{render(shown, 0)}</code>
+        <code style={first ? { counterReset: `line ${first}` } : undefined}>{render(shown, 0)}</code>
       </pre>
       {rest.length ? (
         <details className="code__more">
@@ -91,7 +98,7 @@ export function CodeBlock({
             <span className="code__more-open">Fewer lines</span>
           </summary>
           <pre className="code__body code__body--rest" tabIndex={0} aria-label={`${label}, continued`}>
-            <code style={{ counterReset: `line ${from}` }}>{render(rest, from)}</code>
+            <code style={{ counterReset: `line ${first + from}` }}>{render(rest, from)}</code>
           </pre>
         </details>
       ) : null}

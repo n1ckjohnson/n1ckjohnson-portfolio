@@ -2,7 +2,6 @@ import Link from "next/link";
 import { about, currently, education, identity, previously } from "@/content/profile";
 import { RevealImage } from "@/components/media/reveal-image";
 import { MoreInfo } from "@/components/site/more-info";
-import { MoreProjects } from "@/components/site/more-projects";
 import { linkPreview } from "@/components/site/link-preview-attr";
 import { listProjects } from "@/lib/creative-technology/projects";
 import { homeEntries, workHref } from "@/lib/portfolio";
@@ -11,9 +10,9 @@ import { findMedia, workDir } from "@/lib/media";
 /**
  * The homepage: a name, one sentence, and a list of projects.
  *
- * Everything else is one step away and opens in place: "More info" under
- * the sentence, and the design work under "More creative projects". No
- * image is shown until a visitor asks for one.
+ * Two lists follow the introduction, kept apart: the Creative technology
+ * systems as a plain list of names, then the Creative projects as a grid of
+ * thumbnails, always shown. "More info" under the sentence opens in place.
  */
 export default function HomePage() {
   const projects = listProjects();
@@ -79,7 +78,7 @@ export default function HomePage() {
         <h2 id="creative-technology" className="label">
           Creative technology
         </h2>
-        <ul className="links links--ruled mt-3">
+        <ul className="links mt-3">
           {projects.map((project) => (
             <li key={project.slug}>
               <Link href={project.href}>{project.title}</Link>
@@ -88,30 +87,31 @@ export default function HomePage() {
         </ul>
       </section>
 
-      <section id="design" className="spaced scroll-mt-10">
-        <MoreProjects title="More creative projects">
-          <ul className="grid grid-cols-2 gap-x-4 gap-y-7 pt-5 sm:gap-x-5 sm:gap-y-8">
-            {work.map((item) => (
-              <li key={item.slug}>
-                <Link href={item.href} className="group block rounded-s">
-                  <span className="relative block aspect-video overflow-hidden rounded-s bg-surface">
-                    {item.thumb ? (
-                      <RevealImage
-                        src={item.thumb.src}
-                        alt=""
-                        fill
-                        sizes="(min-width: 640px) 280px, 45vw"
-                        className="object-cover transition-opacity duration-base ease-out group-hover:opacity-90"
-                      />
-                    ) : null}
-                  </span>
-                  <span className="mt-2.5 block text-small text-ink">{item.title}</span>
-                  <span className="block text-small text-ink-2">{item.label}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </MoreProjects>
+      <section id="design" className="spaced scroll-mt-10" aria-labelledby="creative-projects">
+        <h2 id="creative-projects" className="label">
+          Creative projects
+        </h2>
+        <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-7 sm:gap-x-5 sm:gap-y-8">
+          {work.map((item) => (
+            <li key={item.slug}>
+              <Link href={item.href} className="group block rounded-s">
+                <span className="relative block aspect-video overflow-hidden rounded-s bg-surface">
+                  {item.thumb ? (
+                    <RevealImage
+                      src={item.thumb.src}
+                      alt=""
+                      fill
+                      sizes="(min-width: 640px) 280px, 45vw"
+                      className="object-cover transition-opacity duration-base ease-out group-hover:opacity-90"
+                    />
+                  ) : null}
+                </span>
+                <span className="mt-2.5 block text-small text-ink">{item.title}</span>
+                <span className="block text-small text-ink-2">{item.label}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
     </div>
   );
