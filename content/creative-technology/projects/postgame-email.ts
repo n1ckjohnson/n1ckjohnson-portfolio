@@ -99,7 +99,6 @@ export const postgameEmail: Project<EmailDemo> = {
   ],
   facts: [
     { text: "Six semantic photo slots: Hero, three Moments, Highlights and Gallery.", basis: "evidence" },
-    { text: "The modular pipeline described here is built and tested, but has not yet produced a live week's email.", basis: "evidence" },
   ],
   code: [],
   mediaPrefix: "email/",

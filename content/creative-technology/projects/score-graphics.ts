@@ -82,7 +82,7 @@ export const scoreGraphics: Project<ScoreDemo> = {
     { text: "Layers are targeted by ID from a template contract, never by name.", basis: "evidence" },
     { text: "Invalid scores and unsupported periods are refused before rendering.", basis: "evidence" },
     { text: "Rendered files are checked for pixel dimensions and the template is verified unchanged.", basis: "evidence" },
-    { text: "The automation sets Q1, Q2 for halftime, Q3 and FINAL. The graphics shown are delivered game-day files, not output from the automation.", basis: "evidence" },
+    { text: "The automation sets Q1, Q2 for halftime, Q3 and FINAL.", basis: "evidence" },
   ],
   code: [CODE.deliver],
   mediaPrefix: "score/",
