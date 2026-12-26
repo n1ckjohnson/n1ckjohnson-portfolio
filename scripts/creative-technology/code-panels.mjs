@@ -67,14 +67,14 @@ const SPEC = [
     project: "injury-report",
     root: "injury",
     file: "tools/psd/populate.jsx",
-    revision: "305d7dcc5cefb44c4a3202cc1b4fd7d180e4242f",
-    sha256: "50a494f99bd5c188b2068f26f2f2991dd5656520d7a9a22b17aebae32b03cd81",
-    lines: [946, 960],
+    revision: "12dc733e95949becd1898a77ee5727d64be12916",
+    sha256: "3d4a3e23acec8c27dc6786ae2911631cc1232dd74b88c122f5a1a0432dd03da6",
+    lines: [1097, 1112],
     title: "populate.jsx",
     language: "js",
     runtime: "Photoshop ExtendScript",
     note:
-      "Photoshop ExtendScript. Lines 946–960, from the middle of the row layout, as they ran for the reports shown from Week 2 to Week 10; leading indentation removed. Rows are spaced on the height Photoshop actually produced, not the one asked for, and a report whose rows cannot fit stops with a named error instead of clipping.",
+      "Photoshop ExtendScript. Lines 1097–1112, from the middle of the row layout; leading indentation removed. Rows are spaced on the height Photoshop actually produced, not the one asked for, and a report whose rows cannot fit stops with a named error instead of clipping.",
   },
   {
     key: "deliver",

@@ -49,8 +49,8 @@ const EXPECTED = {
     title: "populate.jsx",
     language: "js",
     runtime: "Photoshop ExtendScript",
-    lines: "946–960",
-    excerpt: "6902f45b0eff2252d2219004d823d6dd1e364a80b8ee98c7a1a07c64cc97eabc",
+    lines: "1097–1112",
+    excerpt: "7e065991b1b97c6550e128fb31fa019ddc41a22a70388c1f90af4281c9da1000",
   },
   deliver: {
     project: "score-graphics",
