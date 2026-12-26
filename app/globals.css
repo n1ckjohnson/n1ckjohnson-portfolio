@@ -1715,9 +1715,10 @@ html:has(dialog[open]) {
     color: var(--ink);
   }
 
-  /* Pause and Play: present, never louder than the steps. */
+  /* Pause and Play: the same quiet grey as an unpressed step, never louder,
+     and readable (--ink-3 is for marks and rules, not text). */
   .scene__chip--quiet {
-    color: var(--ink-3);
+    color: var(--ink-2);
   }
 
   /* A loop returning to its start: the stage's contents fade out and back in. */

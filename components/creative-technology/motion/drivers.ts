@@ -250,7 +250,7 @@ export function useClock(
 /**
  * Decodes every image in a scene shortly before it comes on screen, so the
  * images a stage change reveals are ready and the change never waits on a
- * decode. Runs once.
+ * decode or a lazy fetch. Runs once.
  */
 export function useDecodeAhead(ref: RefObject<HTMLElement | null>) {
   useEffect(() => {
@@ -261,6 +261,9 @@ export function useDecodeAhead(ref: RefObject<HTMLElement | null>) {
         if (!entry.isIntersecting) return;
         observer.disconnect();
         node.querySelectorAll("img").forEach((img) => {
+          // decode() waits for a lazy image but does not fetch it: start the
+          // fetch here, so a stage change never waits on the network.
+          img.loading = "eager";
           img.decode?.().catch(() => undefined);
         });
       },

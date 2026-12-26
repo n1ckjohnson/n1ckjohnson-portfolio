@@ -76,7 +76,7 @@ export const projects: Project[] = [
     collaborators: "Marketing, Jaguars UK Team, Digital",
     channels: "Email, Social, Jaguars.com",
     opening:
-      "The look is built around our game uniform palette, black and teal, with a custom DUUUVAL mark using a Blackletter D as the primary Jaguars UK identifier.\nIn 2026, we will host two home games in London instead of one. The existing system carried that announcement, keeping the look consistent across U.S. and U.K. touchpoints while driving ticket interest registration.",
+      "The look is built around our game uniform palette, black and teal, with a custom DUUUVAL mark using a Blackletter D as the primary Jaguars UK identifier.\nIn 2026, the Jaguars hosted two home games in London instead of one. The existing system carried that announcement, keeping the look consistent across U.S. and U.K. touchpoints while driving ticket interest registration.",
     decisions: [
       "Built the London look around our game uniform palette, black and teal, as the visual foundation for Jaguars UK",
       "Created a DUUUVAL mark using a Blackletter D for Jaguars UK and London Games usage",
